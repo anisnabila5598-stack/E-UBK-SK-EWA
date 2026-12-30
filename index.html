@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal e-UBK — Sekolah Kebangsaan Ewa</title>
+    <!-- Muat naik Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fon mudah dibaca: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        /* Konfigurasi tema warna rasmi Unit Bimbingan dan Kaunseling (Ungu & Emas) */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ubk: {
+                            950: '#1E0A3C',
+                            900: '#2E1065',
+                            800: '#4C1D95',
+                            700: '#6D28D9',
+                            600: '#7C3AED',
+                            500: '#8B5CF6',
+                            100: '#EDE9FE',
+                            50:  '#F5F3FF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F3F1F8;
+            color: #1E1B4B;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Sembunyikan bar skrol untuk jalur kad mendatar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animasi lembut untuk modal dan notifikasi */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeSlideUp 0.25s ease-out forwards;
+        }
+
+        /* Gaya cetakan rasmi A4 untuk One Page Report (OPR) dan Kertas Kerja */
+        #print-mount {
+            display: none;
+        }
+        @page {
+            size: A4 portrait;
+            margin: 14mm;
+        }
+        @media print {
+            html, body {
+                background: #FFFFFF !important;
+                color: #000000 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                height: auto !important;
+                overflow: visible !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print,
+            #app-shell,
+            [id^="modal-"],
+            #toast {
+                display: none !important;
+            }
+            #print-mount {
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                background: #FFFFFF !important;
+                color: #0F172A !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                overflow: visible !important;
+            }
+            .print-break-inside-avoid {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .print-page-break {
+                break-before: page;
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased pb-24 sm:pb-12">
+
+    <!-- ========================================================================= -->
+    <!-- TEMPLAT SVG LOGO RASMI SEKOLAH KEBANGSAAN EWA (Diperhalusi Mengikut Rasmi)-->
+    <!-- ========================================================================= -->
+    <svg class="hidden" aria-hidden="true">
+        <defs>
+            <g id="logo-sk-ewa" viewBox="0 0 220 245">
+                <!-- Lipatan Hujung Reben Kiri & Kanan -->
+                <path d="M22 184 L50 168 L52 195 L22 208 C14 210 10 205 10 198 L10 186 C10 181 16 179 22 184 Z" fill="#D91E18" stroke="#111827" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M10 186 C10 192 18 193 24 190 L24 214 C16 218 10 214 10 208 Z" fill="#B91C1C" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M198 184 L170 168 L168 195 L198 208 C206 210 210 205 210 198 L210 186 C210 181 204 179 198 184 Z" fill="#D91E18" stroke="#111827" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M210 186 C210 192 202 193 196 190 L196 214 C204 218 210 214 210 208 Z" fill="#B91C1C" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+
+                <!-- Reben Merah Utama Bawah ("SEK. KEB. EWA") -->
+                <path d="M40 186 Q110 224 180 186 L172 216 Q110 248 48 216 Z" fill="#DC1E1E" stroke="#111827" stroke-width="3.5" stroke-linejoin="round"/>
+
+                <!-- Jalur Putih Melengkung Bawah Perisai -->
+                <path d="M44 177 Q110 216 176 177 L179 186 Q110 225 41 186 Z" fill="#F8FAFC" stroke="#111827" stroke-width="2.6" stroke-linejoin="round"/>
+
+                <!-- Perisai Luar Merah (Puncak 3 & Lengkung Sisi Rasmi) -->
+                <path d="M26 42 L68 12 L106 32 L110 28 L152 12 L194 42 C178 66 174 88 180 116 C186 146 168 194 110 204 C52 194 34 146 40 116 C46 88 42 66 26 42 Z" fill="#DC1E1E" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+
+                <!-- Perisai Dalam Biru -->
+                <path d="M44 48 L72 28 L110 46 L148 28 L176 48 C163 70 160 92 165 117 C170 144 155 182 110 190 C65 182 50 144 55 117 C60 92 57 70 44 48 Z" fill="#0095E8" stroke="#111827" stroke-width="3.2" stroke-linejoin="round"/>
+
+                <!-- Jalur Tengah Putih -->
+                <path d="M80 32 L110 46 L140 32 L140 176 C131 184 121 188 110 190 C99 188 89 184 80 176 Z" fill="#FFFFFF" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+
+                <!-- Tapak Merah di Bawah Jalur Putih -->
+                <path d="M80 168 L140 168 L140 176 C131 184 121 188 110 190 C99 188 89 184 80 176 Z" fill="#DC1E1E" stroke="#111827" stroke-width="2.6"/>
+
+                <!-- Api Obor Merah -->
+                <path d="M110 28 C122 38 128 50 116 58 L104 58 C92 50 98 38 110 28 Z" fill="#DC1E1E" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+
+                <!-- Batang Obor Kuning -->
+                <path d="M90 56 L130 56 C132 56 132 62 128 62 L118 62 L115 116 C115 121 105 121 105 116 L102 62 L92 62 C88 62 88 56 90 56 Z" fill="#FACC15" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+
+                <!-- Sepanduk Kuning "MAJU JAYA" Melintang -->
+                <rect x="64" y="69" width="92" height="24" rx="2" fill="#FACC15" stroke="#111827" stroke-width="2.8"/>
+                <text x="110" y="86" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="14" fill="#111827" letter-spacing="0.4">MAJU JAYA</text>
+
+                <!-- Tiga Gelang Kuning Bertindih (Kiri) -->
+                <circle cx="96" cy="102" r="6" fill="#FACC15" stroke="#111827" stroke-width="2.2"/>
+                <circle cx="93" cy="110" r="6" fill="#FACC15" stroke="#111827" stroke-width="2.2"/>
+                <circle cx="89" cy="118" r="6" fill="#FACC15" stroke="#111827" stroke-width="2.2"/>
+
+                <!-- Simbol Palang/Buku Condong Kuning (Kanan) -->
+                <g transform="translate(128, 111) rotate(-28)">
+                    <rect x="-10" y="-4" width="20" height="8" fill="#FACC15" stroke="#111827" stroke-width="2.2"/>
+                    <rect x="-4" y="-10" width="8" height="20" fill="#FACC15" stroke="#111827" stroke-width="2.2"/>
+                </g>
+
+                <!-- Pancaran 9 Garis Matahari Hitam -->
+                <g stroke="#111827" stroke-width="2.4" stroke-linecap="round">
+                    <line x1="84" y1="142" x2="88" y2="136"/>
+                    <line x1="90" y1="138" x2="93" y2="131"/>
+                    <line x1="96" y1="135" x2="98" y2="127"/>
+                    <line x1="103" y1="133" x2="104" y2="125"/>
+                    <line x1="110" y1="132" x2="110" y2="124"/>
+                    <line x1="117" y1="133" x2="116" y2="125"/>
+                    <line x1="124" y1="135" x2="122" y2="127"/>
+                    <line x1="130" y1="138" x2="127" y2="131"/>
+                    <line x1="136" y1="142" x2="132" y2="136"/>
+                </g>
+
+                <!-- Blok Bangunan / Ilmu & 2 Simbol H di Kanan -->
+                <g fill="#FFFFFF" stroke="#111827" stroke-width="2">
+                    <rect x="85" y="150" width="7" height="16"/>
+                    <rect x="95" y="150" width="7" height="16"/>
+                    <rect x="105" y="139" width="8" height="27"/>
+                    <rect x="116" y="151" width="7" height="15"/>
+                    <!-- Dua simbol blok bersegi di kanan -->
+                    <path d="M126 150 h3 v3 h3 v-3 h3 v7 h-3 v-2 h-3 v2 h-3 z"/>
+                    <path d="M126 159 h3 v3 h3 v-3 h3 v7 h-3 v-2 h-3 v2 h-3 z"/>
+                </g>
+
+                <!-- Teks Reben Bawah -->
+                <text x="110" y="220" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="13.5" fill="#111827" letter-spacing="0.6">SEK. KEB. EWA</text>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- ========================================================================= -->
+    <!-- KANDUNGAN UTAMA APLIKASI (DILINDUNGI DARIPADA CETAKAN BILA CETAK OPR)     -->
+    <!-- ========================================================================= -->
+    <div id="app-shell" class="no-print max-w-4xl mx-auto">
+
+        <!-- PENGEPALA GELAP MELENGKUNG (GAYA REKA BENTUK B + WARNA RASMI UBK UNGU) -->
+        <header class="bg-gradient-to-br from-ubk-950 via-ubk-900 to-ubk-800 text-white px-5 pt-5 pb-9 rounded-b-[32px] shadow-xl shadow-ubk-900/20 relative overflow-hidden">
+            <!-- Corak hiasan lembut di latar -->
+            <div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-ubk-600/20 blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-amber-400/10 blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <!-- Logo Sekolah Kebangsaan Ewa -->
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white p-1.5 shadow-md ring-2 ring-amber-400/50 shrink-0 flex items-center justify-center overflow-hidden">
+                        <img class="custom-school-logo hidden w-full h-full object-contain" alt="Logo Rasmi Sekolah Kebangsaan Ewa">
+                        <svg class="default-school-logo w-full h-full" viewBox="0 0 220 245" role="img" aria-label="Logo Sekolah Kebangsaan Ewa">
+                            <use href="#logo-sk-ewa"></use>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-ubk-700/60 border border-ubk-500/40 text-amber-300 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                            Unit Bimbingan & Kaunseling
+                        </div>
+                        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white leading-tight truncate">
+                            Sekolah Kebangsaan Ewa
+                        </h1>
+                        <p class="text-xs sm:text-sm text-ubk-100/80 mt-0.5 truncate">
+                            Sistem Pengurusan, Aktiviti, Kertas Kerja & OPR
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Butang Pantas Bina OPR di Pengepala (Skrin Sederhana/Besar) -->
+                <button type="button" onclick="openOprFormModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-ubk-950 font-extrabold text-xs shadow-md transition active:scale-95 shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    Bina OPR
+                </button>
+            </div>
+
+            <!-- Bar Ringkasan Pantas (Statistik Hidup) -->
+            <div class="relative z-10 grid grid-cols-3 gap-2.5 mt-5">
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl px-3 py-2.5 text-center">
+                    <p id="stat-aktiviti" class="text-lg sm:text-xl font-extrabold text-white">4</p>
+                    <p class="text-[10px] sm:text-xs text-ubk-100/80 font-medium">Aktiviti UBK</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl px-3 py-2.5 text-center">
+                    <p id="stat-opr" class="text-lg sm:text-xl font-extrabold text-amber-300">2</p>
+                    <p class="text-[10px] sm:text-xs text-ubk-100/80 font-medium">One Page Report</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl px-3 py-2.5 text-center">
+                    <p id="stat-kertas" class="text-lg sm:text-xl font-extrabold text-white">4</p>
+                    <p class="text-[10px] sm:text-xs text-ubk-100/80 font-medium">Kertas Kerja</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- BAR NAVIGASI TAB MESRA TELEFON (TERAPUNG SEDIKIT ATAS PENGEPALA) -->
+        <nav class="px-4 -mt-4 relative z-20" aria-label="Navigasi Utama">
+            <div class="bg-white rounded-2xl p-1.5 shadow-md border border-ubk-100 flex items-center gap-1 overflow-x-auto no-scrollbar">
+                <button type="button" data-tab="semua" onclick="switchTab('semua')" class="tab-btn flex-1 whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-ubk-700 text-white shadow-sm">
+                    Utama
+                </button>
+                <button type="button" data-tab="fokus" onclick="switchTab('fokus')" class="tab-btn flex-1 whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-ubk-50">
+                    4 Fokus
+                </button>
+                <button type="button" data-tab="aktiviti" onclick="switchTab('aktiviti')" class="tab-btn flex-1 whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-ubk-50">
+                    Aktiviti
+                </button>
+                <button type="button" data-tab="opr" onclick="switchTab('opr')" class="tab-btn flex-1 whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-ubk-50">
+                    One Page Report
+                </button>
+                <button type="button" data-tab="kertas" onclick="switchTab('kertas')" class="tab-btn flex-1 whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-ubk-50">
+                    Kertas Kerja
+                </button>
+            </div>
+        </nav>
+
+        <!-- RUANG KANDUNGAN UTAMA (GAYA PAPAN PEMUKA BENTO REKA BENTUK B) -->
+        <main class="px-4 pt-6 space-y-7">
+
+            <!-- ================================================================= -->
+            <!-- SEKSYEN 1: 4 FOKUS UTAMA UBK (GRID BENTO 2x2 INTERAKTIF)          -->
+            <!-- ================================================================= -->
+            <section id="sec-fokus" class="section-panel">
+                <div class="flex items-center justify-between px-1 mb-3">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-ubk-950">
+                            4 Fokus Utama UBK
+                        </h2>
+                        <p class="text-xs text-slate-500">Ketik mana-mana kad untuk lihat perincian & objektif</p>
+                    </div>
+                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-ubk-100 text-ubk-800">
+                        4 Teras KPM
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <!-- Kad Bento 1: Pembangunan & Pengembangan Sahsiah -->
+                    <button type="button" onclick="openFokusModal(0)" class="text-left bg-white hover:bg-ubk-50/70 active:scale-[0.98] transition rounded-2xl p-4 shadow-sm border border-ubk-100 flex flex-col justify-between group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-ubk-100 text-ubk-700 flex items-center justify-center group-hover:bg-ubk-700 group-hover:text-white transition">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-extrabold text-ubk-600 bg-ubk-50 px-2 py-0.5 rounded-md">01</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">
+                                Pembangunan & Pengembangan Sahsiah Diri Murid
+                            </h3>
+                            <p class="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1 font-medium text-ubk-700">
+                                Lihat butiran <span>&rarr;</span>
+                            </p>
+                        </div>
+                    </button>
+
+                    <!-- Kad Bento 2: Peningkatan Disiplin Diri -->
+                    <button type="button" onclick="openFokusModal(1)" class="text-left bg-white hover:bg-amber-50/60 active:scale-[0.98] transition rounded-2xl p-4 shadow-sm border border-ubk-100 flex flex-col justify-between group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-extrabold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">02</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">
+                                Peningkatan Disiplin Diri Murid
+                            </h3>
+                            <p class="text-[11px] mt-1.5 flex items-center gap-1 font-medium text-amber-700">
+                                Lihat butiran <span>&rarr;</span>
+                            </p>
+                        </div>
+                    </button>
+
+                    <!-- Kad Bento 3: Pendidikan Kerjaya -->
+                    <button type="button" onclick="openFokusModal(2)" class="text-left bg-white hover:bg-fuchsia-50/60 active:scale-[0.98] transition rounded-2xl p-4 shadow-sm border border-ubk-100 flex flex-col justify-between group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center group-hover:bg-fuchsia-600 group-hover:text-white transition">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0" />
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-extrabold text-fuchsia-700 bg-fuchsia-50 px-2 py-0.5 rounded-md">03</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">
+                                Pendidikan Kerjaya Murid
+                            </h3>
+                            <p class="text-[11px] mt-1.5 flex items-center gap-1 font-medium text-fuchsia-700">
+                                Lihat butiran <span>&rarr;</span>
+                            </p>
+                        </div>
+                    </button>
+
+                    <!-- Kad Bento 4: Psikososial & Kesejahteraan Mental -->
+                    <button type="button" onclick="openFokusModal(3)" class="text-left bg-white hover:bg-emerald-50/60 active:scale-[0.98] transition rounded-2xl p-4 shadow-sm border border-ubk-100 flex flex-col justify-between group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">04</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">
+                                Psikososial & Kesejahteraan Mental Murid
+                            </h3>
+                            <p class="text-[11px] mt-1.5 flex items-center gap-1 font-medium text-emerald-700">
+                                Lihat butiran <span>&rarr;</span>
+                            </p>
+                        </div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- SEKSYEN 2: CADANGAN AKTIVITI YANG DILAKSANAKAN                    -->
+            <!-- ================================================================= -->
+            <section id="sec-aktiviti" class="section-panel">
+                <div class="flex items-center justify-between px-1 mb-3">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-ubk-950">
+                            Cadangan Aktiviti Dilaksanakan
+                        </h2>
+                        <p class="text-xs text-slate-500">Leret mendatar atau ketik kad untuk perincian & jana OPR</p>
+                    </div>
+                    <button type="button" onclick="openAddAktivitiModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-ubk-100 hover:bg-ubk-200 text-ubk-800 text-xs font-bold transition active:scale-95">
+                        <span>+ Tambah</span>
+                    </button>
+                </div>
+
+                <!-- Jalur Kad Mendatar (Gaya Reka Bentuk B) -->
+                <div id="aktiviti-container" class="flex gap-3 overflow-x-auto no-scrollbar pb-2 snap-x">
+                    <!-- Dijana secara dinamik oleh JavaScript -->
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- SEKSYEN 3: ONE PAGE REPORT (OPR) PROGRAM DILAKSANAKAN             -->
+            <!-- ================================================================= -->
+            <section id="sec-opr" class="section-panel">
+                <div class="flex items-center justify-between px-1 mb-3">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-ubk-950 flex items-center gap-2">
+                            One Page Report (OPR)
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Rasmi</span>
+                        </h2>
+                        <p class="text-xs text-slate-500">Lengkap dengan pengesahan PK HEM & Guru Besar SK Ewa</p>
+                    </div>
+                    <button type="button" onclick="openOprFormModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ubk-700 hover:bg-ubk-800 text-white text-xs font-bold shadow-sm transition active:scale-95">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                        Bina OPR
+                    </button>
+                </div>
+
+                <!-- Senarai Kad OPR -->
+                <div id="opr-list-container" class="space-y-3">
+                    <!-- Dijana secara dinamik oleh JavaScript -->
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- SEKSYEN 4: KERTAS KERJA (SENARAI KOMPAK BERLENCANA PDF / DOC)     -->
+            <!-- ================================================================= -->
+            <section id="sec-kertas" class="section-panel">
+                <div class="flex items-center justify-between px-1 mb-3">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-ubk-950">
+                            Kertas Kerja UBK
+                        </h2>
+                        <p class="text-xs text-slate-500">Format rasmi SK Ewa (1.0–12.0 & Lampiran) · Boleh cetak & muat turun Word</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="kertas-count-badge" class="hidden sm:inline text-xs font-bold text-slate-500">5 Fail</span>
+                        <button type="button" onclick="openKertasFormModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-ubk-700 hover:bg-ubk-800 text-white text-xs font-bold shadow-sm transition active:scale-95">
+                            <span>+ Bina Kertas Kerja</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="kertas-list-container" class="space-y-2.5">
+                    <!-- Dijana secara dinamik oleh JavaScript -->
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- BUTANG UTAMA MENONJOL DI BAHAGIAN BAWAH (GAYA REKA BENTUK B)      -->
+            <!-- ================================================================= -->
+            <section class="pt-2 pb-4">
+                <button type="button" onclick="openOnlinePortalModal()" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-ubk-800 via-ubk-700 to-purple-700 hover:from-ubk-900 hover:to-purple-800 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-ubk-700/30 flex items-center justify-center gap-2.5 transition active:scale-[0.99]">
+                    <span>Lihat secara dalam talian</span>
+                    <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                </button>
+                <p class="text-center text-[11px] text-slate-500 mt-3">
+                    Portal Rasmi Unit Bimbingan dan Kaunseling · Sekolah Kebangsaan Ewa
+                </p>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 1: PERINCIAN 4 FOKUS UTAMA UBK                                      -->
+    <!-- ========================================================================= -->
+    <div id="modal-fokus" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-ubk-950/60 backdrop-blur-xs p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up max-h-[88vh] flex flex-col">
+            <div class="bg-ubk-900 text-white px-5 py-4 flex items-center justify-between">
+                <div>
+                    <span id="fokus-modal-badge" class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Fokus Utama</span>
+                    <h3 id="fokus-modal-title" class="text-base sm:text-lg font-extrabold leading-snug mt-0.5"></h3>
+                </div>
+                <button type="button" onclick="closeModal('modal-fokus')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0" aria-label="Tutup">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="fokus-modal-body" class="p-5 space-y-4 overflow-y-auto text-sm text-slate-700 leading-relaxed">
+                <!-- Diisi oleh JS -->
+            </div>
+            <div class="p-4 border-t border-slate-100 bg-slate-50 flex gap-2.5">
+                <button type="button" onclick="closeModal('modal-fokus')" class="flex-1 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-xs sm:text-sm hover:bg-slate-100">
+                    Tutup
+                </button>
+                <button type="button" id="fokus-modal-opr-btn" class="flex-1 py-2.5 rounded-xl bg-ubk-700 hover:bg-ubk-800 text-white font-bold text-xs sm:text-sm shadow-sm">
+                    Bina OPR Fokus Ini
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 2: PERINCIAN AKTIVITI & TAMBAH AKTIVITI BAHARU                      -->
+    <!-- ========================================================================= -->
+    <div id="modal-aktiviti" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-ubk-950/60 backdrop-blur-xs p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up max-h-[88vh] flex flex-col">
+            <div class="bg-ubk-800 text-white px-5 py-4 flex items-center justify-between">
+                <div>
+                    <span id="akt-modal-kategori" class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Aktiviti UBK</span>
+                    <h3 id="akt-modal-title" class="text-base sm:text-lg font-extrabold leading-snug mt-0.5"></h3>
+                </div>
+                <button type="button" onclick="closeModal('modal-aktiviti')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0" aria-label="Tutup">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="akt-modal-body" class="p-5 space-y-3.5 overflow-y-auto text-sm text-slate-700"></div>
+            <div class="p-4 border-t border-slate-100 bg-slate-50 flex gap-2.5">
+                <button type="button" onclick="closeModal('modal-aktiviti')" class="flex-1 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-xs sm:text-sm">
+                    Tutup
+                </button>
+                <button type="button" id="akt-modal-opr-btn" class="flex-1 py-2.5 rounded-xl bg-ubk-700 hover:bg-ubk-800 text-white font-bold text-xs sm:text-sm shadow-sm">
+                    Jana One Page Report
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Borang Tambah Aktiviti -->
+    <div id="modal-add-aktiviti" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-ubk-950/60 backdrop-blur-xs p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up max-h-[90vh] flex flex-col">
+            <div class="bg-ubk-900 text-white px-5 py-4 flex items-center justify-between">
+                <h3 class="text-base font-extrabold">Tambah Cadangan Aktiviti UBK</h3>
+                <button type="button" onclick="closeModal('modal-add-aktiviti')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="form-add-aktiviti" class="p-5 space-y-3.5 overflow-y-auto text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Program / Aktiviti</label>
+                    <input type="text" id="in-akt-nama" required placeholder="Contoh: Bengkel Pengurusan Masa Murid" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ubk-600 focus:ring-2 focus:ring-ubk-200 outline-none text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Fokus Utama UBK</label>
+                        <select id="in-akt-fokus" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none text-sm bg-white">
+                            <option value="Pembangunan & Pengembangan Sahsiah Diri Murid">Sahsiah Diri Murid</option>
+                            <option value="Peningkatan Disiplin Diri Murid">Disiplin Diri Murid</option>
+                            <option value="Pendidikan Kerjaya Murid">Pendidikan Kerjaya</option>
+                            <option value="Psikososial & Kesejahteraan Mental Murid">Psikososial & Mental</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tarikh Cadangan</label>
+                        <input type="text" id="in-akt-tarikh" required placeholder="Contoh: 18 Mei 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Sasaran Murid</label>
+                    <input type="text" id="in-akt-sasaran" required placeholder="Contoh: Murid Tahun 4, 5 & 6" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Ringkasan Objektif & Pengisian</label>
+                    <textarea id="in-akt-ringkasan" rows="3" required placeholder="Nyatakan objektif utama dan aktiviti ringkas..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none text-sm"></textarea>
+                </div>
+                <div class="pt-2 flex gap-2.5">
+                    <button type="button" onclick="closeModal('modal-add-aktiviti')" class="flex-1 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-700">Batal</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-ubk-700 hover:bg-ubk-800 text-white font-bold shadow-sm">Simpan Aktiviti</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 3: BORANG BINA / SUNTING ONE PAGE REPORT (OPR)                      -->
+    <!-- ========================================================================= -->
+    <div id="modal-opr-form" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-ubk-950/60 backdrop-blur-xs p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+            <div class="bg-ubk-900 text-white px-5 py-4 flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Sekolah Kebangsaan Ewa</span>
+                    <h3 id="opr-form-heading" class="text-base sm:text-lg font-extrabold">Bina One Page Report (OPR)</h3>
+                </div>
+                <button type="button" onclick="closeModal('modal-opr-form')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="form-opr" class="p-5 space-y-3.5 overflow-y-auto text-sm">
+                <input type="hidden" id="opr-edit-id" value="">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Program Dilaksanakan</label>
+                    <input type="text" id="opr-nama" required placeholder="Contoh: Program Minda Sihat Peringkat Sekolah" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Fokus Utama UBK</label>
+                        <select id="opr-fokus" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none bg-white">
+                            <option value="Pembangunan & Pengembangan Sahsiah Diri Murid">Pembangunan & Pengembangan Sahsiah Diri Murid</option>
+                            <option value="Peningkatan Disiplin Diri Murid">Peningkatan Disiplin Diri Murid</option>
+                            <option value="Pendidikan Kerjaya Murid">Pendidikan Kerjaya Murid</option>
+                            <option value="Psikososial & Kesejahteraan Mental Murid">Psikososial & Kesejahteraan Mental Murid</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tarikh & Hari</label>
+                        <input type="text" id="opr-tarikh" required placeholder="Contoh: 14 April 2026 (Selasa)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Masa</label>
+                        <input type="text" id="opr-masa" required placeholder="8.00 pagi – 12.00 tgh" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tempat</label>
+                        <input type="text" id="opr-tempat" required placeholder="Dewan SK Ewa" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Sasaran & Kehadiran</label>
+                        <input type="text" id="opr-sasaran" required placeholder="185 Murid Tahap 2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Objektif Program</label>
+                    <textarea id="opr-objektif" rows="2" required placeholder="1. Meningkatkan kesedaran murid..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Ringkasan Aktiviti / Pelaksanaan</label>
+                    <textarea id="opr-ringkasan" rows="2" required placeholder="Ceramah interaktif, latihan dalam kumpulan dan sesi refleksi..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kekuatan / Impak</label>
+                        <textarea id="opr-impak" rows="2" required placeholder="Penglibatan aktif murid dan kerjasama guru..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Cadangan Penambahbaikan</label>
+                        <textarea id="opr-penambahbaikan" rows="2" required placeholder="Memperluas sesi bimbingan susulan..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none"></textarea>
+                    </div>
+                </div>
+                <div class="bg-ubk-50 border border-ubk-100 rounded-xl p-3 text-xs text-ubk-900">
+                    <p class="font-bold">Pengesahan Rasmi Automatik pada Laporan:</p>
+                    <p class="mt-1 text-slate-700">• Disediakan oleh: <strong>Puan Anis Nabila binti Zailani</strong> (Guru Bimbingan & Kaunseling)</p>
+                    <p class="text-slate-700">• Disemak oleh: <strong>Puan Ashaliza binti Ab. Hamid</strong> (Penolong Kanan Hal Ehwal Murid)</p>
+                    <p class="text-slate-700">• Disahkan oleh: <strong>Encik Ibrahim bin Abdullah</strong> (Guru Besar, Sekolah Kebangsaan EWA)</p>
+                </div>
+                <div class="pt-2 flex gap-2.5">
+                    <button type="button" onclick="closeModal('modal-opr-form')" class="flex-1 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-700">Batal</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-ubk-700 hover:bg-ubk-800 text-white font-bold shadow-sm">Simpan & Lihat OPR</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 3B: BORANG BINA KERTAS KERJA BAHARU (FORMAT RASMI 1.0 - 12.0)       -->
+    <!-- ========================================================================= -->
+    <div id="modal-kertas-form" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-ubk-950/60 backdrop-blur-xs p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+            <div class="bg-ubk-900 text-white px-5 py-4 flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Format Rasmi 1.0 – 12.0 SK EWA</span>
+                    <h3 class="text-base sm:text-lg font-extrabold">Bina Kertas Kerja Baharu</h3>
+                </div>
+                <button type="button" onclick="closeModal('modal-kertas-form')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="form-kertas" class="p-5 space-y-3 overflow-y-auto text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Program</label>
+                    <input type="text" id="kk-nama" required placeholder="Contoh: Program Minda Sihat & Kerjaya 2027" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tema Program</label>
+                        <input type="text" id="kk-tema" required placeholder="Contoh: Minda Sihat, Murid Hebat!" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Fokus Utama UBK</label>
+                        <select id="kk-fokus" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none bg-white">
+                            <option value="Pembangunan & Pengembangan Sahsiah Diri Murid">Sahsiah Diri Murid</option>
+                            <option value="Peningkatan Disiplin Diri Murid">Disiplin Diri Murid</option>
+                            <option value="Pendidikan Kerjaya Murid">Pendidikan Kerjaya</option>
+                            <option value="Psikososial & Kesejahteraan Mental Murid">Psikososial & Mental</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tarikh / Hari</label>
+                        <input type="text" id="kk-tarikh" required placeholder="15 Mac 2027 (Isnin)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Masa</label>
+                        <input type="text" id="kk-masa" required placeholder="7.30 pagi – 1.00 petang" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Anggaran Kos (RM)</label>
+                        <input type="text" id="kk-kos" required placeholder="RM250.00" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tempat</label>
+                        <input type="text" id="kk-tempat" required placeholder="Dewan & Kelas SK EWA" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Sasaran Murid</label>
+                        <input type="text" id="kk-sasaran" required placeholder="Semua Murid Tahun 1–6" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">2.0 Pengenalan & Rasional</label>
+                    <textarea id="kk-rasional" rows="2" required placeholder="Nyatakan kepentingan dan rasional pelaksanaan program..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">4.0 Objektif (satu baris satu objektif)</label>
+                    <textarea id="kk-objektif" rows="2" required placeholder="Membantu murid membina keyakinan diri&#10;Memupuk nilai murni dan kerjasama" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-ubk-600 outline-none"></textarea>
+                </div>
+                <div class="bg-ubk-50 border border-ubk-100 rounded-xl p-3 text-xs text-ubk-900">
+                    Seksyen <strong>1.0 hingga 12.0</strong>, <strong>Pengesahan & Kelulusan</strong>, serta <strong>Lampiran A & B</strong> dijana secara automatik mengikut format rasmi SK Ewa.
+                </div>
+                <div class="pt-2 flex gap-2.5">
+                    <button type="button" onclick="closeModal('modal-kertas-form')" class="flex-1 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-700">Batal</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-ubk-700 hover:bg-ubk-800 text-white font-bold shadow-sm">Jana Kertas Kerja</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 4: PAPARAN RASMI ONE PAGE REPORT (OPR) & KERTAS KERJA               -->
+    <!-- ========================================================================= -->
+    <div id="modal-opr-view" class="fixed inset-0 z-50 hidden items-start sm:items-center justify-center bg-ubk-950/70 backdrop-blur-xs p-0 sm:p-4 overflow-y-auto">
+        <div class="bg-white w-full sm:max-w-4xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up my-0 sm:my-4 flex flex-col max-h-screen sm:max-h-[92vh]">
+            <!-- Bar Tindakan Atas (Disembunyikan semasa mencetak) -->
+            <div class="no-print bg-ubk-900 text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-10">
+                <div class="flex items-center gap-2">
+                    <span id="doc-modal-badge" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-ubk-950 text-[11px] font-extrabold">DOKUMEN RASMI</span>
+                    <span class="text-xs sm:text-sm font-bold truncate">Pratonton, Cetak & Muat Turun</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btn-opr-edit" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">
+                        Sunting
+                    </button>
+                    <button type="button" onclick="downloadCurrentDocumentAsWord()" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                        </svg>
+                        Muat Turun Word (.doc)
+                    </button>
+                    <button type="button" onclick="printCurrentDocument()" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-ubk-950 text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+                        </svg>
+                        Cetak / PDF
+                    </button>
+                    <button type="button" onclick="closeModal('modal-opr-view')" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white" aria-label="Tutup">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- KAWASAN DOKUMEN RASMI (BOLEH CETAK) -->
+            <div id="print-area" class="p-5 sm:p-8 overflow-y-auto bg-white text-slate-900">
+                <!-- Kandungan OPR atau Kertas Kerja diisi oleh JavaScript -->
+            </div>
+
+            <!-- Bar Pengesahan Pantas (Disembunyikan semasa mencetak) -->
+            <div id="opr-approval-bar" class="no-print px-5 py-3.5 bg-ubk-50 border-t border-ubk-100 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-ubk-900">Tindakan Pengesahan Digital:</span>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" id="btn-approve-hem" class="px-3 py-1.5 rounded-xl bg-white border border-ubk-300 hover:bg-ubk-100 text-ubk-800 text-xs font-bold transition">
+                        Semak (PK HEM)
+                    </button>
+                    <button type="button" id="btn-approve-gb" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                        Sahkan (Guru Besar)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 5: CAPAIAN DALAM TALIAN ("Lihat secara dalam talian")               -->
+    <!-- ========================================================================= -->
+    <div id="modal-online" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-ubk-950/60 backdrop-blur-xs p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up max-h-[88vh] flex flex-col">
+            <div class="bg-gradient-to-r from-ubk-900 to-ubk-700 text-white px-5 py-4 flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Capaian Dalam Talian</span>
+                    <h3 class="text-base sm:text-lg font-extrabold">e-Fail Unit Bimbingan & Kaunseling</h3>
+                </div>
+                <button type="button" onclick="closeModal('modal-online')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 overflow-y-auto text-sm">
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-ubk-50 border border-ubk-100">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-12 h-12 rounded-xl bg-white p-1 border border-ubk-200 shrink-0 overflow-hidden flex items-center justify-center">
+                            <img class="custom-school-logo hidden w-full h-full object-contain" alt="Logo SK Ewa">
+                            <svg class="default-school-logo w-full h-full" viewBox="0 0 220 245"><use href="#logo-sk-ewa"></use></svg>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-extrabold text-ubk-950 text-sm truncate">Sekolah Kebangsaan Ewa</p>
+                            <p class="text-xs text-slate-600">Status Sistem: <span class="text-emerald-700 font-bold">Aktif Dalam Talian</span></p>
+                        </div>
+                    </div>
+                    <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-ubk-100 border border-ubk-200 text-ubk-800 text-[11px] font-bold shrink-0 transition">
+                        Muat Naik Logo
+                        <input type="file" id="logo-file-input" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)">
+                    </label>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Pautan Kongsi Portal UBK</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="portal-share-url" readonly value="https://portal-ubk.skewa.edu.my/e-kaunseling" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">
+                        <button type="button" onclick="copyShareUrl()" class="px-4 py-2.5 rounded-xl bg-ubk-700 hover:bg-ubk-800 text-white text-xs font-bold shrink-0 transition active:scale-95">
+                            Salin
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Pintasan Pantas Dokumen</p>
+                    <button type="button" onclick="closeModal('modal-online'); switchTab('opr');" class="w-full p-3 rounded-xl border border-ubk-100 hover:bg-ubk-50 flex items-center justify-between text-left transition">
+                        <div>
+                            <p class="text-xs font-bold text-ubk-950">Senarai One Page Report (OPR)</p>
+                            <p class="text-[11px] text-slate-500">Semak, sahkan & cetak laporan program</p>
+                        </div>
+                        <span class="text-ubk-700 font-bold">&rarr;</span>
+                    </button>
+                    <button type="button" onclick="closeModal('modal-online'); switchTab('kertas');" class="w-full p-3 rounded-xl border border-ubk-100 hover:bg-ubk-50 flex items-center justify-between text-left transition">
+                        <div>
+                            <p class="text-xs font-bold text-ubk-950">Arkib Kertas Kerja Rasmi</p>
+                            <p class="text-[11px] text-slate-500">Pratonton & muat turun templat UBK</p>
+                        </div>
+                        <span class="text-ubk-700 font-bold">&rarr;</span>
+                    </button>
+                    <button type="button" onclick="closeModal('modal-online'); openOprFormModal();" class="w-full p-3 rounded-xl border border-amber-200 bg-amber-50/60 hover:bg-amber-100/70 flex items-center justify-between text-left transition">
+                        <div>
+                            <p class="text-xs font-bold text-amber-900">+ Bina One Page Report Baharu</p>
+                            <p class="text-[11px] text-amber-800/80">Lengkap dengan ruang pengesahan PK HEM & Guru Besar</p>
+                        </div>
+                        <span class="text-amber-700 font-bold">&rarr;</span>
+                    </button>
+                </div>
+            </div>
+            <div class="p-4 border-t border-slate-100 bg-slate-50">
+                <button type="button" onclick="closeModal('modal-online')" class="w-full py-2.5 rounded-xl bg-ubk-900 text-white font-bold text-xs sm:text-sm">
+                    Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- NOTIFIKASI TOAST (PENGGANTI ALERT)                                        -->
+    <!-- ========================================================================= -->
+    <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2 px-4 py-3 rounded-2xl bg-ubk-950 text-white text-xs sm:text-sm font-bold shadow-xl border border-ubk-700">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span id="toast-msg">Berjaya!</span>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- KONTENA CETAKAN KHUSUS (BEBAS MODAL & OVERFLOW SUPAYA CETAKAN A4 SEMPURNA)-->
+    <!-- ========================================================================= -->
+    <div id="print-mount" aria-hidden="true"></div>
+
+    <!-- ========================================================================= -->
+    <!-- SKRIP INTERAKTIF PORTAL e-UBK SEKOLAH KEBANGSAAN EWA                      -->
+    <!-- ========================================================================= -->
+    <script>
+        /* Jawatankuasa Induk Rasmi SK EWA (Digunakan dalam semua dokumen Kertas Kerja) */
+        const JAWATANKUASA_INDUK_SK_EWA = [
+            { jawatan: 'Pengerusi', nama: 'Encik Ibrahim bin Abdullah', hakiki: 'Guru Besar' },
+            { jawatan: 'Timbalan Pengerusi', nama: 'Encik Mohd Hazri bin Abdul Rani', hakiki: 'Penolong Kanan Pentadbiran' },
+            { jawatan: 'Naib Pengerusi 1', nama: 'Puan Ashaliza binti Ab. Hamid', hakiki: 'Penolong Kanan Hal Ehwal Murid' },
+            { jawatan: 'Naib Pengerusi 2', nama: 'Encik Mohd Majdi bin Sulaiman', hakiki: 'Penolong Kanan Kokurikulum' },
+            { jawatan: 'Penyelaras Program', nama: 'Puan Anis Nabila binti Zailani', hakiki: 'Guru Bimbingan dan Kaunseling' },
+            { jawatan: 'Setiausaha', nama: 'Cik Siti Nur Maisarah binti Faisal', hakiki: 'Setiausaha Program UBK' }
+        ];
+
+        /* Data Rasmi Kertas Kerja UBK (Semua mengikut Format 1.0 - 12.0 + Lampiran A & B SK EWA) */
+        const DEFAULT_KERTAS_KERJA = [
+            {
+                id: 'kk-mpp-2027',
+                tajuk: 'Program Minggu Pertama Persekolahan Tahun 2027',
+                tema: 'Hadir Ceria, Langkah Berjaya!',
+                jenis: 'DOCX',
+                fokus: 'Semua 4 Fokus Utama UBK',
+                tarikh: '4, 5 dan 7 Januari 2027 (Isnin, Selasa dan Khamis)',
+                masa: '7.00 pagi hingga 1.15 petang',
+                tempat: 'Sekolah Kebangsaan EWA: kelas, dewan, surau, padang dan kawasan yang ditetapkan',
+                anjuran: 'Unit Bimbingan dan Kaunseling SK EWA dengan kerjasama Unit HEM, Unit Kokurikulum dan panitia mata pelajaran',
+                sasaran: 'Murid Tahun 1–6; prasekolah (Senamrobik dan Fun Run sahaja); pentadbir dan guru sebagai pelaksana',
+                waktuRehat: 'Tahap 1: 9.45–10.15 pagi; Tahap 2: 10.15–10.45 pagi',
+                jumlahKos: 'RM194.00',
+                jumlahPerkataan: 'Seratus sembilan puluh empat ringgit sahaja.',
+                tujuan: 'Kertas kerja ini dikemukakan untuk pertimbangan dan kelulusan pihak pentadbir Sekolah Kebangsaan EWA bagi melaksanakan Program Minggu Pertama Persekolahan Tahun 2027 serta meluluskan anggaran perbelanjaan sebanyak RM194.00.',
+                rasional: 'Minggu pertama persekolahan merupakan tempoh penting untuk membantu murid menyesuaikan diri dengan suasana, rutin dan persekitaran pembelajaran selepas cuti. Murid, khususnya Tahun 1, memerlukan sokongan emosi, rasa selamat dan hubungan positif dengan guru serta rakan sebaya.\n\nProgram yang diselaraskan oleh Unit Bimbingan dan Kaunseling (UBK) ini menggabungkan aktiviti sekolah penyayang, orientasi, pengurusan emosi, sahsiah, pencegahan buli, pembelajaran kreatif dan kecergasan. Pendekatan ini memberi ruang kepada murid untuk kembali ke sekolah dengan yakin, ceria dan bermotivasi.',
+                matlamat: 'Mewujudkan permulaan sesi persekolahan yang positif, selamat dan menyeronokkan serta membentuk murid berdisiplin, berkeyakinan dan sejahtera dari aspek emosi serta sosial.',
+                objektif: [
+                    'Membantu murid menyesuaikan diri dengan rutin persekolahan dan meningkatkan motivasi untuk hadir ke sekolah.',
+                    'Memupuk amalan penyayang, hubungan positif, nilai murni dan rasa kekitaan dalam kalangan warga sekolah.',
+                    'Membina kemahiran pengurusan emosi, komunikasi, keselamatan diri serta cara mendapatkan bantuan apabila diperlukan.',
+                    'Menggalakkan penyertaan aktif, kreativiti, kerjasama dan kecergasan melalui aktiviti yang sesuai dengan tahap perkembangan murid.',
+                    'Membimbing murid menetapkan harapan dan matlamat diri yang positif untuk tahun persekolahan 2027.'
+                ],
+                fokusPengisian: [
+                    { teras: 'Pembangunan dan Pengembangan Sahsiah Diri Murid', isi: 'Sekolah Penyayang, Kad Aku Janji, Kad Kawan Baik, nilai murni dan penghargaan.' },
+                    { teras: 'Peningkatan Disiplin Diri Murid', isi: 'Misi Hero Kehadiran, pengisian PPS, keselamatan diri serta pencegahan buli.' },
+                    { teras: 'Pendidikan Kerjaya Murid', isi: 'Kad Identiti Masa Depan dan penetapan matlamat diri mengikut kesesuaian perkembangan murid.' },
+                    { teras: 'Psikososial dan Kesejahteraan Mental Murid', isi: 'Roda Emosi, Termometer Emosi, Kawan Selamat, Berani Bersuara dan Belon Harapan 2027.' }
+                ],
+                kaedah: 'Aktiviti dilaksanakan secara berperingkat mengikut Tahap 1 dan Tahap 2 melalui perhimpunan, aktiviti bilik darjah, pembelajaran secara berkumpulan dan aktiviti luar bilik darjah. Sebanyak 400 batang pensel akan diagihkan kepada murid pada hari pertama persekolahan sebagai penghargaan dan galakan kehadiran. Slot UBK diadakan di dewan secara berasingan mengikut tahap tanpa sesi sambungan.',
+                bajet: [
+                    { perkara: 'Pensel untuk agihan murid hari pertama', kuantiti: '2 pek × 200 batang', seunit: '50.00 / pek', jumlah: '100.00' },
+                    { perkara: 'Banner sambutan kembali ke sekolah', kuantiti: '1 unit', seunit: '70.00', jumlah: '70.00' },
+                    { perkara: 'Kertas glossy (bahan cetakan program)', kuantiti: '4 unit', seunit: '6.00', jumlah: '24.00' }
+                ],
+                notaBajet: 'Sumber peruntukan: tertakluk kepada kelulusan pihak pentadbir. Anggaran ini meliputi tiga item yang disenaraikan sahaja. Kos hadiah Fun Run atau keperluan lain menggunakan bahan sedia ada sekolah mengikut kesesuaian.',
+                keselamatan: [
+                    'Guru bertugas dan guru kelas memastikan pemantauan pergerakan murid antara kawasan aktiviti serta rekod kehadiran.',
+                    'Laluan Fun Run disemak lebih awal; petugas ditempatkan di lokasi sesuai, bekalan air dan kit pertolongan cemas disediakan, serta aktiviti diubah suai jika cuaca tidak mengizinkan.',
+                    'Aktiviti Kereta Belon dan Kincir Angin menggunakan bahan sesuai umur; guru mengendalikan alat penebuk, gunting tajam, lidi, pin dan pengancing serta mengawasi penggunaan belon.',
+                    'Murid yang memerlukan bantuan khusus atau mengalami ketidakselesaan diberi pertimbangan dan sokongan mengikut keperluan.'
+                ],
+                pemantauan: [
+                    'Guru pelaksana merekod kehadiran, penyertaan dan maklum balas ringkas murid melalui aktiviti penutup harian.',
+                    'AJK Fotografi dan Dokumentasi menyediakan rekod bergambar, laporan ringkas dan dokumen perbelanjaan untuk simpanan UBK.',
+                    'Penyelaras program membuat rumusan pencapaian objektif serta mengenal pasti cadangan penambahbaikan selepas program tamat.'
+                ],
+                penutup: 'Diharapkan Program Minggu Pertama Persekolahan SK EWA Tahun 2027 ini dapat dilaksanakan dengan lancar melalui kerjasama semua warga sekolah. Justeru, pertimbangan dan kelulusan pihak pentadbir dipohon bagi pelaksanaan program serta peruntukan sebanyak RM194.00 demi memastikan sambutan murid berlangsung dengan teratur dan bermakna.',
+                ajkPelaksana: [
+                    { namaJK: '1. Pengacara majlis & bacaan doa', ahli: 'Pn. Fatin Syahirah binti Zulkifli, En. Mohd Muhaimeen bin Saud', tugas: 'Mengacarakan majlis pelancaran dan penutupan serta menyelaras bacaan doa.' },
+                    { namaJK: '2. Siaraya dan teknikal', ahli: 'En. Azirul Farizuan bin Kori, En. Mohd Saleh bin Din', tugas: 'Menyediakan mikrofon, pembesar suara, audio rasmi dan peralatan teknikal.' },
+                    { namaJK: '3. Senamrobik', ahli: 'En. Muhammad Shafiq bin Zul, En. Muhammad Ehsan bin Ahmad Fauzi, En. Azirul Farizuan bin Kori', tugas: 'Mengetuai aktiviti senamrobik dan menyelaraskan pengisian bersama guru bertugas.' },
+                    { namaJK: '4. Sukaneka inklusif', ahli: 'Pn. Suhaila binti Sukornor, Pn. Nur Izzati binti Junaidi, Pn. Farah Elyana binti Zakaria', tugas: 'Menyesuaikan penyertaan Prasekolah dan PPKI serta menyediakan peralatan selamat.' },
+                    { namaJK: '5. Sukan & Fun Run', ahli: 'Cik Nur Liyana, Cik Nur Aimie Hafiza, Pn. Marzhati, Cik Fudhla Amali, Pn. Anis Nabila, En. Azirul Farizuan', tugas: 'Mengurus perjalanan, peralatan, laluan dan keselamatan aktiviti fizikal bersama PJK & Kokurikulum.' },
+                    { namaJK: '6. Hadiah & cenderamata', ahli: 'En. Azirul Farizuan, Pn. Nurul Najeeha, Pn. Wan Ashikin, Pn. Nurul Kamilah, Cik Nurul Izzati', tugas: 'Menyediakan hadiah Fun Run serta pengurusan cenderamata program.' },
+                    { namaJK: '7. Disiplin, keselamatan & kebersihan', ahli: 'En. Sayed Mohd Nuzaihan, En. Ahmad Ghufran, Pn. Siti Zainab', tugas: 'Mengawal pergerakan, keselamatan murid dan kebersihan ruang aktiviti.' },
+                    { namaJK: '8. Pengurusan kelas', ahli: 'Pn. Sharifah, Pn. Hamidah & Semua Guru Kelas', tugas: 'Menyelaras aktiviti kelas, kehadiran, agihan pensel hari pertama dan pengemasan kelas.' },
+                    { namaJK: '9. Fotografi & dokumentasi', ahli: 'Cik Nur’Ain, Cik Nur Fatin Nabila, Pn. Suraya Lezza', tugas: 'Merakam aktiviti program dan menyediakan laporan bergambar untuk rekod sekolah dan UBK.' }
+                ],
+                tentatif: [
+                    { hari: '4 Januari 2027 (Isnin)', masa: '7.00 pagi – 1.15 petang', aktiviti: 'Sekolah Penyayang & First Day at School (PPS/PDRM), Perhimpunan & Pelancaran, Misi Hero Kehadiran, Slot UBK (Termometer Emosi & Roda Emosi), Pokok Kebaikan / Simpulan Bahasa, Tangram Kreatif & Tiket Keluar.' },
+                    { hari: '5 Januari 2027 (Selasa)', masa: '7.00 pagi – 1.15 petang', aktiviti: 'Sekolah Penyayang, Slot UBK (Kawan Selamat & Berani Bersuara), Kad Kawan Baik, Colour Say & Find / Word Quest, Misi Pelangi (T1) & STEM Kereta Belon Berkuasa Angin (T2), Taklimat Fun Run.' },
+                    { hari: '7 Januari 2027 (Khamis)', masa: '7.00 pagi – 1.15 petang', aktiviti: 'Bacaan Yasin & Ceramah Israk Mikraj, Senamrobik & Fun Run (7.45–9.45 pagi termasuk Prasekolah), Penyampaian Hadiah, Slot UBK (Belon Harapan 2027 & Kad Identiti Masa Depan), Indoor Games & Kincir Angin Kertas.' }
+                ]
+            },
+            {
+                id: 'kk-1',
+                tajuk: 'Kertas Kerja Orientasi Murid Tahun 1',
+                tema: 'Langkah Pertama Ceria di SK EWA',
+                jenis: 'PDF',
+                fokus: 'Pembangunan & Pengembangan Sahsiah Diri Murid',
+                tarikh: 'Januari 2027',
+                masa: '8.00 pagi hingga 12.00 tengah hari',
+                tempat: 'Dewan Terbuka dan Bilik Darjah Tahun 1, Sekolah Kebangsaan EWA',
+                anjuran: 'Unit Bimbingan dan Kaunseling SK EWA dengan kerjasama Guru Tahun 1',
+                sasaran: 'Semua murid Tahun 1 dan ibu bapa penjaga',
+                waktuRehat: '9.45–10.15 pagi',
+                jumlahKos: 'RM350.00',
+                jumlahPerkataan: 'Tiga ratus lima puluh ringgit sahaja.',
+                tujuan: 'Kertas kerja ini dikemukakan untuk pertimbangan dan kelulusan pihak pentadbir Sekolah Kebangsaan EWA bagi melaksanakan Program Orientasi Murid Tahun 1 serta meluluskan anggaran perbelanjaan sebanyak RM350.00.',
+                rasional: 'Murid Tahun 1 yang melangkah dari alam prasekolah ke sekolah rendah memerlukan bimbingan mesra bagi mengurangkan kebimbangan, membina keyakinan diri, serta mengenali persekitaran dan warga sekolah.',
+                matlamat: 'Memastikan transisi murid Tahun 1 ke Sekolah Kebangsaan EWA berlangsung dengan tenang, selamat, ceria dan mendapat kerjasama erat daripada ibu bapa.',
+                objektif: [
+                    'Membantu murid Tahun 1 mengenali guru, rakan baharu, dan kemudahan fizikal sekolah.',
+                    'Mengurangkan rasa gementar murid pada hari pertama persekolahan melalui aktiviti suai kenal.',
+                    'Memberi taklimat jelas kepada ibu bapa mengenai peraturan, rutin, dan perkhidmatan UBK sekolah.'
+                ],
+                fokusPengisian: [
+                    { teras: 'Pembangunan dan Pengembangan Sahsiah Diri Murid', isi: 'Amalan Guru Penyayang, suai kenal ceria, dan adab di sekolah.' },
+                    { teras: 'Psikososial dan Kesejahteraan Mental Murid', isi: 'Aktiviti kenali perasaan dan lawatan kawasan selamat di sekolah.' }
+                ],
+                kaedah: 'Dilaksanakan melalui pendaftaran ibu bapa, taklimat pentadbir di dewan, serta aktiviti suai kenal dan lawatan berpandu di bilik darjah bersama guru kelas dan UBK.',
+                bajet: [
+                    { perkara: 'Kit Selamat Datang & Tag Nama Murid', kuantiti: '70 set', seunit: '3.00', jumlah: '210.00' },
+                    { perkara: 'Bahan Mewarna & Lembaran Suai Kenal', kuantiti: '1 pakej', seunit: '80.00', jumlah: '80.00' },
+                    { perkara: 'Banner & Bahan Cetakan Pendaftaran', kuantiti: '1 pakej', seunit: '60.00', jumlah: '60.00' }
+                ],
+                notaBajet: 'Sumber peruntukan: PCG Bimbingan dan Kaunseling tertakluk kepada kelulusan pihak pentadbir.',
+                keselamatan: [
+                    'Guru kelas dan AJK bertugas mengiringi pergerakan murid semasa lawatan ke kantin, tandas, dan perpustakaan.',
+                    'Rekod alergi dan maklumat kecemasan murid dikumpul semasa sesi pendaftaran bersama ibu bapa.'
+                ],
+                pemantauan: [
+                    'Guru Tahun 1 dan UBK merekod tahap kesediaan emosi murid sepanjang sesi orientasi.',
+                    'Dokumentasi bergambar dan One Page Report (OPR) disediakan dalam tempoh 7 hari selepas program.'
+                ],
+                penutup: 'Diharapkan Program Orientasi Murid Tahun 1 ini dapat memberi permulaan yang positif kepada murid dan ibu bapa. Pertimbangan dan kelulusan pihak pentadbir amatlah dihargai.',
+                ajkPelaksana: [
+                    { namaJK: '1. Pendaftaran & Tag Nama', ahli: 'Guru Kelas Tahun 1 & AJK HEM', tugas: 'Mengurus pendaftaran murid dan agihan kit orientasi.' },
+                    { namaJK: '2. Pengisian Suai Kenal & Lawatan', ahli: 'Pn. Anis Nabila binti Zailani & Guru Tahun 1', tugas: 'Menyelaras aktiviti suai kenal dan lawatan kawasan sekolah.' },
+                    { namaJK: '3. Dokumentasi & Fotografi', ahli: 'AJK Dokumentasi UBK', tugas: 'Merakam gambar dan menyediakan OPR rasmi.' }
+                ],
+                tentatif: [
+                    { hari: 'Hari Orientasi', masa: '8.00 – 9.00 pagi', aktiviti: 'Pendaftaran murid & ibu bapa, ucapan aluan Guru Besar dan taklimat PK HEM.' },
+                    { hari: 'Hari Orientasi', masa: '9.00 – 10.30 pagi', aktiviti: 'Aktiviti suai kenal bersama UBK, lawatan kemudahan sekolah dan rehat.' },
+                    { hari: 'Hari Orientasi', masa: '10.30 – 12.00 tengah hari', aktiviti: 'Aktiviti mewarna & pengurusan kelas bersama guru kelas, bersurai.' }
+                ]
+            },
+            {
+                id: 'kk-2',
+                tajuk: 'Kertas Kerja Motivasi & Persediaan Tahap 2',
+                tema: 'Yakin Diri, Mencipta Kejayaan',
+                jenis: 'PDF',
+                fokus: 'Pendidikan Kerjaya Murid',
+                tarikh: 'Julai 2027',
+                masa: '8.00 pagi hingga 1.00 petang',
+                tempat: 'Dewan Terbuka Sekolah Kebangsaan EWA',
+                anjuran: 'Unit Bimbingan dan Kaunseling SK EWA dengan kerjasama Unit Kurikulum',
+                sasaran: 'Semua murid Tahun 5 dan Tahun 6 Sekolah Kebangsaan EWA',
+                waktuRehat: '10.15–10.45 pagi',
+                jumlahKos: 'RM500.00',
+                jumlahPerkataan: 'Lima ratus ringgit sahaja.',
+                tujuan: 'Kertas kerja ini dikemukakan untuk pertimbangan dan kelulusan pihak pentadbir Sekolah Kebangsaan EWA bagi melaksanakan Program Motivasi & Persediaan Tahap 2 serta meluluskan anggaran perbelanjaan sebanyak RM500.00.',
+                rasional: 'Murid Tahap 2 perlu dipupuk dengan motivasi intrinsik, pengurusan masa belajar yang terancang, serta pendedahan awal hala tuju ke sekolah menengah agar lebih bersedia menghadapi cabaran akademik.',
+                matlamat: 'Melahirkan murid Tahap 2 yang bermotivasi tinggi, berdisiplin dalam pembelajaran dan jelas terhadap matlamat kerjaya masa depan.',
+                objektif: [
+                    'Meningkatkan keyakinan diri dan motivasi belajar murid Tahun 5 dan 6.',
+                    'Membimbing murid membina jadual belajar dan teknik ulang kaji berkesan.',
+                    'Memberi pendedahan awal tentang hala tuju sekolah menengah dan kerjaya impian.'
+                ],
+                fokusPengisian: [
+                    { teras: 'Pendidikan Kerjaya Murid', isi: 'Inventori Minat Kerjaya dan penetapan matlamat ke sekolah menengah.' },
+                    { teras: 'Pembangunan dan Pengembangan Sahsiah Diri Murid', isi: 'Slot motivasi kecemerlangan diri dan ikrar aku janji murid.' }
+                ],
+                kaedah: 'Pelaksanaan merangkumi ceramah motivasi interaktif, bengkel pengurusan masa secara berkumpulan, dan majlis aku janji kejayaan murid.',
+                bajet: [
+                    { perkara: 'Saguhati Penceramah Jemputan', kuantiti: '1 slot', seunit: '250.00', jumlah: '250.00' },
+                    { perkara: 'Modul Bengkel & Kad Matlamat Murid', kuantiti: '125 set', seunit: '1.50', jumlah: '187.50' },
+                    { perkara: 'Sijil & Cenderamata', kuantiti: '1 pakej', seunit: '62.50', jumlah: '62.50' }
+                ],
+                notaBajet: 'Sumber peruntukan: PCG Bimbingan dan Kaunseling tertakluk kepada kelulusan pihak pentadbir.',
+                keselamatan: [
+                    'Guru pengiring memantau pergerakan murid sepanjang bengkel di dewan.',
+                    'Susun atur kerusi dan laluan kecemasan dewan disemak sebelum program bermula.'
+                ],
+                pemantauan: [
+                    'Borang penilaian maklum balas murid diedarkan pada akhir bengkel.',
+                    'OPR dan laporan pencapaian objektif diserahkan kepada PK HEM dan Guru Besar.'
+                ],
+                penutup: 'Diharapkan program ini mampu menyuntik semangat baharu kepada murid Tahap 2 SK EWA. Pertimbangan dan kelulusan pihak pentadbir dipohon dengan hormatnya.',
+                ajkPelaksana: [
+                    { namaJK: '1. Penceramah & Pengisian', ahli: 'Pn. Anis Nabila binti Zailani & Penyelaras Tahun 6', tugas: 'Menyelaras jemputan penceramah dan modul bengkel.' },
+                    { namaJK: '2. Siaraya & Tempat', ahli: 'AJK Siaraya & Guru Bertugas', tugas: 'Menyediakan dewan, LCD projektor dan sistem audio.' },
+                    { namaJK: '3. Dokumentasi', ahli: 'AJK Dokumentasi UBK', tugas: 'Menyediakan laporan bergambar dan OPR.' }
+                ],
+                tentatif: [
+                    { hari: 'Hari Program', masa: '8.00 – 10.15 pagi', aktiviti: 'Slot 1: Ceramah Motivasi Kecemerlangan Diri & Hala Tuju.' },
+                    { hari: 'Hari Program', masa: '10.45 – 12.15 tengah hari', aktiviti: 'Slot 2: Bengkel Pengurusan Masa & Kad Identiti Masa Depan.' },
+                    { hari: 'Hari Program', masa: '12.15 – 1.00 petang', aktiviti: 'Ikrar Aku Janji Murid, penyampaian cenderamata & bersurai.' }
+                ]
+            },
+            {
+                id: 'kk-3',
+                tajuk: 'Kertas Kerja Program Minda Sihat',
+                tema: 'Minda Sihat, Emosi Terjaga, Murid Sejahtera',
+                jenis: 'PDF',
+                fokus: 'Psikososial & Kesejahteraan Mental Murid',
+                tarikh: 'April 2027',
+                masa: '8.00 pagi hingga 12.00 tengah hari',
+                tempat: 'Dewan Terbuka & Sudut Tenang SK EWA',
+                anjuran: 'Unit Bimbingan dan Kaunseling SK EWA',
+                sasaran: 'Semua murid Tahap 2 Sekolah Kebangsaan EWA',
+                waktuRehat: '10.15–10.45 pagi',
+                jumlahKos: 'RM400.00',
+                jumlahPerkataan: 'Empat ratus ringgit sahaja.',
+                tujuan: 'Kertas kerja ini dikemukakan untuk pertimbangan dan kelulusan pihak pentadbir Sekolah Kebangsaan EWA bagi melaksanakan Program Minda Sihat serta meluluskan anggaran perbelanjaan sebanyak RM400.00.',
+                rasional: 'Kesejahteraan mental dan emosi murid amat penting bagi menyokong proses pembelajaran yang berkesan. Saringan awal Minda Sihat membolehkan intervensi bimbingan diberikan secara proaktif.',
+                matlamat: 'Memperkasa kemahiran daya tindak emosi, pengurusan stres dan kesedaran kesihatan mental dalam kalangan murid Sekolah Kebangsaan EWA.',
+                objektif: [
+                    'Melaksanakan saringan awal Minda Sihat kepada murid Tahap 2.',
+                    'Melatih murid teknik relaksasi pernafasan dan pengurusan emosi positif.',
+                    'Memperkenalkan saluran bantuan kaunseling yang selamat dan mesra murid.'
+                ],
+                fokusPengisian: [
+                    { teras: 'Psikososial dan Kesejahteraan Mental Murid', isi: 'Saringan Minda Sihat, Termometer Emosi, terapi seni dan relaksasi.' },
+                    { teras: 'Peningkatan Disiplin Diri Murid', isi: 'Pengurusan marah secara sihat dan pencegahan salah laku.' }
+                ],
+                kaedah: 'Pelancaran peringkat sekolah, pengisian instrumen saringan Minda Sihat berpandu, ceramah pengurusan emosi dan aktiviti stesen terapi seni.',
+                bajet: [
+                    { perkara: 'Cetakan Instrumen Saringan & Kit Emosi', kuantiti: '190 set', seunit: '1.00', jumlah: '190.00' },
+                    { perkara: 'Bahan Terapi Seni & Sudut Tenang', kuantiti: '1 pakej', seunit: '140.00', jumlah: '140.00' },
+                    { perkara: 'Banner Pelancaran Minda Sihat', kuantiti: '1 unit', seunit: '70.00', jumlah: '70.00' }
+                ],
+                notaBajet: 'Sumber peruntukan: PCG Bimbingan dan Kaunseling tertakluk kepada kelulusan pihak pentadbir.',
+                keselamatan: [
+                    'Kerahsiaan keputusan saringan Minda Sihat dijaga sepenuhnya mengikut etika kaunseling.',
+                    'Murid yang dikenal pasti memerlukan sokongan lanjut dirujuk kepada sesi kaunseling individu.'
+                ],
+                pemantauan: [
+                    'Analisis data saringan Minda Sihat direkodkan dalam sistem pelaporan UBK.',
+                    'OPR program dibentangkan kepada PK HEM dan Guru Besar.'
+                ],
+                penutup: 'Diharapkan Program Minda Sihat ini dapat membina budaya sekolah yang prihatin terhadap kesejahteraan emosi murid. Kelulusan pihak pentadbir amat dihargai.',
+                ajkPelaksana: [
+                    { namaJK: '1. Penyelaras Saringan & Intervensi', ahli: 'Pn. Anis Nabila binti Zailani', tugas: 'Mentadbir saringan Minda Sihat dan merancang intervensi susulan.' },
+                    { namaJK: '2. Fasilitator Stesen Emosi', ahli: 'Guru Kelas Tahap 2 & PRS', tugas: 'Membimbing murid di stesen terapi seni dan relaksasi.' },
+                    { namaJK: '3. Dokumentasi', ahli: 'AJK Dokumentasi UBK', tugas: 'Menyediakan rekod bergambar dan OPR rasmi.' }
+                ],
+                tentatif: [
+                    { hari: 'Hari Pelancaran', masa: '8.00 – 9.15 pagi', aktiviti: 'Pelancaran Program Minda Sihat & Senaman Relaksasi Pernafasan.' },
+                    { hari: 'Hari Pelancaran', masa: '9.15 – 10.15 pagi', aktiviti: 'Pengisian Saringan Minda Sihat & Ceramah Emosi Hebat.' },
+                    { hari: 'Hari Pelancaran', masa: '10.45 – 12.00 tengah hari', aktiviti: 'Stesen Terapi Seni, Refleksi & Penutup.' }
+                ]
+            },
+            {
+                id: 'kk-4',
+                tajuk: 'Templat Kertas Kerja Rasmi UBK SK Ewa (Format 1.0–12.0)',
+                tema: '[Masukkan Tema Program]',
+                jenis: 'DOC',
+                fokus: 'Pentadbiran & Pengurusan UBK',
+                tarikh: '[Nyatakan Tarikh & Hari]',
+                masa: '[Nyatakan Masa Pelaksanaan]',
+                tempat: 'Sekolah Kebangsaan EWA',
+                anjuran: 'Unit Bimbingan dan Kaunseling SK EWA',
+                sasaran: '[Nyatakan Kumpulan Sasaran Murid]',
+                waktuRehat: 'Tahap 1: 9.45–10.15 pagi; Tahap 2: 10.15–10.45 pagi',
+                jumlahKos: 'RM [0.00]',
+                jumlahPerkataan: '[Nyatakan jumlah dalam perkataan].',
+                tujuan: 'Kertas kerja ini dikemukakan untuk pertimbangan dan kelulusan pihak pentadbir Sekolah Kebangsaan EWA bagi melaksanakan [Nama Program] serta meluluskan anggaran perbelanjaan sebanyak RM[0.00].',
+                rasional: '[Nyatakan latar belakang, keperluan, dan rasional pelaksanaan program ini kepada murid Sekolah Kebangsaan EWA.]',
+                matlamat: '[Nyatakan matlamat utama yang ingin dicapai melalui pelaksanaan program ini.]',
+                objektif: [
+                    '[Objektif 4.1: Nyatakan hasil yang boleh diukur]',
+                    '[Objektif 4.2: Nyatakan impak kepada sahsiah/disiplin/kerjaya/mental murid]',
+                    '[Objektif 4.3: Nyatakan penglibatan warga sekolah]'
+                ],
+                fokusPengisian: [
+                    { teras: 'Pembangunan dan Pengembangan Sahsiah Diri Murid', isi: '[Nyatakan pengisian berkaitan jika ada]' },
+                    { teras: 'Peningkatan Disiplin Diri Murid', isi: '[Nyatakan pengisian berkaitan jika ada]' },
+                    { teras: 'Pendidikan Kerjaya Murid', isi: '[Nyatakan pengisian berkaitan jika ada]' },
+                    { teras: 'Psikososial dan Kesejahteraan Mental Murid', isi: '[Nyatakan pengisian berkaitan jika ada]' }
+                ],
+                kaedah: '[Terangkan kaedah pelaksanaan, pembahagian tahap murid, serta penyelarasan bersama guru kelas atau panitia.]',
+                bajet: [
+                    { perkara: '[Item Perbelanjaan 1]', kuantiti: '[Kuantiti]', seunit: '0.00', jumlah: '0.00' },
+                    { perkara: '[Item Perbelanjaan 2]', kuantiti: '[Kuantiti]', seunit: '0.00', jumlah: '0.00' }
+                ],
+                notaBajet: 'Sumber peruntukan: tertakluk kepada kelulusan pihak pentadbir.',
+                keselamatan: [
+                    'Guru bertugas dan guru kelas memastikan pemantauan pergerakan serta kehadiran murid.',
+                    'Peralatan aktiviti dipastikan selamat dan sesuai dengan tahap umur murid.'
+                ],
+                pemantauan: [
+                    'Guru pelaksana merekod kehadiran dan maklum balas ringkas murid.',
+                    'AJK Dokumentasi menyediakan laporan bergambar dan One Page Report (OPR).'
+                ],
+                penutup: 'Diharapkan program ini dapat dilaksanakan dengan lancar melalui kerjasama semua warga sekolah. Pertimbangan dan kelulusan pihak pentadbir amatlah dihargai.',
+                ajkPelaksana: [
+                    { namaJK: '1. Pengacara Majlis & Bacaan Doa', ahli: '[Nama Guru]', tugas: 'Mengacarakan majlis dan memimpin bacaan doa.' },
+                    { namaJK: '2. Siaraya & Teknikal', ahli: '[Nama Guru]', tugas: 'Menyediakan peralatan audio dan teknikal.' },
+                    { namaJK: '3. Fotografi & Dokumentasi', ahli: '[Nama Guru]', tugas: 'Merakam aktiviti dan menyediakan OPR.' }
+                ],
+                tentatif: [
+                    { hari: '[Tarikh]', masa: '[Masa Mula – Tamat]', aktiviti: '[Butiran Aktiviti 1]' },
+                    { hari: '[Tarikh]', masa: '[Masa Mula – Tamat]', aktiviti: '[Butiran Aktiviti 2]' }
+                ]
+            }
+        ];
+
+        /* Data Tetap: 4 Fokus Utama Perkhidmatan Unit Bimbingan & Kaunseling (KPM) */
+        const FOKUS_DATA = [
+            {
+                kod: 'Fokus Utama 01',
+                tajuk: 'Pembangunan & Pengembangan Sahsiah Diri Murid',
+                huraian: 'Memupuk nilai murni, amalan penyayang, jati diri positif, kepimpinan, dan rasa kekitaan dalam kalangan murid Sekolah Kebangsaan Ewa.',
+                objektif: [
+                    'Membina peribadi murid yang berakhlak mulia, bersopan santun dan bertanggungjawab.',
+                    'Menggalakkan amalan Guru Penyayang dan budaya penghargaan di sekolah.',
+                    'Memperkasa peranan Pembimbing Rakan Sebaya (PRS) dan pemimpin muda.'
+                ],
+                contoh: ['Program Sekolah Penyayang', 'Kem Kepimpinan & PRS', 'Orientasi Murid Tahun 1']
+            },
+            {
+                kod: 'Fokus Utama 02',
+                tajuk: 'Peningkatan Disiplin Diri Murid',
+                huraian: 'Membimbing murid mematuhi peraturan sekolah, meningkatkan kehadiran penuh, mencegah salah laku buli, dan mengamalkan keselamatan diri.',
+                objektif: [
+                    'Meningkatkan peratus kehadiran murid melalui program galakan kehadiran.',
+                    'Memberi kesedaran pencegahan buli, vandalisme dan gejala sosial.',
+                    'Membantu murid membina kawalan diri serta tanggungjawab terhadap peraturan.'
+                ],
+                contoh: ['Program Jom Ke Sekolah', 'Misi Hero Kehadiran', 'Kempen Anti-Buli & Keselamatan Diri']
+            },
+            {
+                kod: 'Fokus Utama 03',
+                tajuk: 'Pendidikan Kerjaya Murid',
+                huraian: 'Memberi pendedahan awal tentang minat, bakat, kerjaya masa depan, dan penetapan matlamat pembelajaran murid mengikut tahap perkembangan.',
+                objektif: [
+                    'Membantu murid mengenal pasti minat, potensi dan kecenderungan diri.',
+                    'Mendedahkan pelbagai bidang kerjaya melalui aktiviti interaktif.',
+                    'Membimbing murid Tahap 2 merancang hala tuju ke sekolah menengah.'
+                ],
+                contoh: ['Minggu Pendidikan Kerjaya', 'Kad Identiti Masa Depan', 'Motivasi & Persediaan Tahap 2']
+            },
+            {
+                kod: 'Fokus Utama 04',
+                tajuk: 'Psikososial & Kesejahteraan Mental Murid',
+                huraian: 'Menyokong kesejahteraan emosi, daya tindak stres, kemahiran komunikasi sihat, dan saluran bantuan kaunseling yang selamat untuk murid.',
+                objektif: [
+                    'Melaksanakan saringan awal Minda Sihat bagi mengesan keperluan sokongan emosi.',
+                    'Melatih murid kemahiran mengenal emosi, relaksasi dan cara mendapatkan bantuan.',
+                    'Menyediakan sesi bimbingan individu dan kelompok secara beretika.'
+                ],
+                contoh: ['Program Minda Sihat', 'Roda & Termometer Emosi', 'Belon Harapan & Sudut Tenang']
+            }
+        ];
+
+        /* Data Lalai: Cadangan Aktiviti */
+        const DEFAULT_AKTIVITI = [
+            {
+                id: 'akt-1',
+                nama: 'Program Minda Sihat',
+                kategori: 'Psikososial & Mental',
+                fokus: 'Psikososial & Kesejahteraan Mental Murid',
+                tarikh: '14 April 2026',
+                sasaran: 'Murid Tahun 4, 5 & 6',
+                ringkasan: 'Saringan kesihatan mental, ceramah pengurusan emosi, dan aktiviti terapi relaksasi untuk membina kesejahteraan emosi murid.',
+                warna: 'from-ubk-800 to-purple-700'
+            },
+            {
+                id: 'akt-2',
+                nama: 'Minggu Pendidikan Kerjaya',
+                kategori: 'Kerjaya',
+                fokus: 'Pendidikan Kerjaya Murid',
+                tarikh: '20 Mei 2026',
+                sasaran: 'Semua Murid Tahap 2',
+                ringkasan: 'Pameran kerjaya impian, pertandingan pakaian kerjaya, dan taklimat hala tuju ke sekolah menengah.',
+                warna: 'from-fuchsia-700 to-ubk-700'
+            },
+            {
+                id: 'akt-3',
+                nama: 'Kem Kepimpinan & PRS',
+                kategori: 'Sahsiah',
+                fokus: 'Pembangunan & Pengembangan Sahsiah Diri Murid',
+                tarikh: '12 Mac 2026',
+                sasaran: 'Pengawas, PRS & Ketua Kelas',
+                ringkasan: 'Latihan dalam kumpulan (LDK), komunikasi berkesan, dan pemantapan jati diri pemimpin muda Sekolah Kebangsaan Ewa.',
+                warna: 'from-amber-600 to-amber-500'
+            },
+            {
+                id: 'akt-4',
+                nama: 'Program Jom Ke Sekolah',
+                kategori: 'Disiplin',
+                fokus: 'Peningkatan Disiplin Diri Murid',
+                tarikh: '23 Februari 2026',
+                sasaran: 'Semua Murid SK Ewa',
+                ringkasan: 'Pelancaran peti aduan murid, kempen kehadiran penuh, dan amalan guru penyayang di pintu pagar sekolah.',
+                warna: 'from-emerald-700 to-teal-600'
+            }
+        ];
+
+        /* Data Lalai: One Page Report (OPR) Program Dilaksanakan */
+        const DEFAULT_OPR = [
+            {
+                id: 'opr-1',
+                nama: 'Program Minda Sihat Peringkat Sekolah',
+                fokus: 'Psikososial & Kesejahteraan Mental Murid',
+                tarikh: '14 April 2026 (Selasa)',
+                masa: '8.00 pagi – 12.00 tengah hari',
+                tempat: 'Dewan Terbuka Sekolah Kebangsaan Ewa',
+                sasaran: '185 orang murid Tahun 4, 5 & 6',
+                objektif: '1. Meningkatkan kesedaran murid tentang kepentingan penjagaan emosi dan minda sihat.\n2. Mengenal pasti murid yang memerlukan bimbingan awal melalui saringan Minda Sihat.',
+                ringkasan: 'Program dimulakan dengan senaman relaksasi pernafasan, diikuti ceramah interaktif "Emosi Hebat, Murid Cemerlang", pengisian senarai semak Minda Sihat, dan aktiviti sudut ekspresi seni.',
+                impak: '96% murid memberi maklum balas positif dan mampu mengenal pasti teknik menenangkan diri ketika berhadapan tekanan belajar.',
+                penambahbaikan: 'Melaksanakan sesi bimbingan kelompok susulan kepada murid terpilih secara berkala pada penggal kedua.',
+                disemakHem: true,
+                tarikhSemakHem: '15 April 2026',
+                disahkanGb: true,
+                tarikhSahGb: '16 April 2026'
+            },
+            {
+                id: 'opr-2',
+                nama: 'Kem Kepimpinan Pemimpin Muda & PRS',
+                fokus: 'Pembangunan & Pengembangan Sahsiah Diri Murid',
+                tarikh: '12 Mac 2026 (Khamis)',
+                masa: '8.30 pagi – 1.00 petang',
+                tempat: 'Bilik Gerakan & Dataran SK Ewa',
+                sasaran: '64 orang Pengawas, PRS & Ketua Kelas',
+                objektif: '1. Memantapkan keyakinan diri dan kemahiran komunikasi pemimpin muda sekolah.\n2. Memupuk semangat kerja berpasukan dan tanggungjawab teladan kepada rakan sebaya.',
+                ringkasan: 'Peserta menjalani tiga slot Latihan Dalam Kumpulan (LDK), simulasi penyelesaian masalah disiplin ringan, dan ikrar kepimpinan murid.',
+                impak: 'Pemimpin muda menunjukkan peningkatan ketara dalam pengurusan perhimpunan pagi dan membantu rakan di dalam kelas.',
+                penambahbaikan: 'Menambah sesi perkongsian pengalaman bersama bekas murid cemerlang pada siri akan datang.',
+                disemakHem: true,
+                tarikhSemakHem: '13 Mac 2026',
+                disahkanGb: false,
+                tarikhSahGb: ''
+            }
+        ];
+
+        /* Pengurusan Keadaan (State) dengan penyimpanan tempatan (localStorage) yang selamat */
+        let aktivitiList = [];
+        let oprList = [];
+        let kertasKerjaList = [];
+        let activeOprId = null;
+        let currentDocTitle = 'Dokumen_UBK_SK_EWA';
+        let customLogoObjectUrl = '';
+
+        function loadState() {
+            try {
+                const savedAkt = localStorage.getItem('ubk_sk_ewa_aktiviti');
+                const savedOpr = localStorage.getItem('ubk_sk_ewa_opr');
+                const savedKk = localStorage.getItem('ubk_sk_ewa_kertas_v2');
+                aktivitiList = savedAkt ? JSON.parse(savedAkt) : [...DEFAULT_AKTIVITI];
+                oprList = savedOpr ? JSON.parse(savedOpr) : [...DEFAULT_OPR];
+                kertasKerjaList = savedKk ? JSON.parse(savedKk) : [...DEFAULT_KERTAS_KERJA];
+            } catch (e) {
+                aktivitiList = [...DEFAULT_AKTIVITI];
+                oprList = [...DEFAULT_OPR];
+                kertasKerjaList = [...DEFAULT_KERTAS_KERJA];
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('ubk_sk_ewa_aktiviti', JSON.stringify(aktivitiList));
+                localStorage.setItem('ubk_sk_ewa_opr', JSON.stringify(oprList));
+                localStorage.setItem('ubk_sk_ewa_kertas_v2', JSON.stringify(kertasKerjaList));
+            } catch (e) {
+                /* Abaikan jika mod privasi menyekat localStorage */
+            }
+        }
+
+        /* Kawalan Buka & Tutup Modal */
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            const anyOpen = Array.from(document.querySelectorAll('[id^="modal-"]')).some(m => !m.classList.contains('hidden'));
+            if (!anyOpen) {
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        /* Modal Perincian 4 Fokus Utama UBK */
+        function openFokusModal(index) {
+            const item = FOKUS_DATA[index];
+            if (!item) return;
+            document.getElementById('fokus-modal-badge').textContent = item.kod;
+            document.getElementById('fokus-modal-title').textContent = item.tajuk;
+            document.getElementById('fokus-modal-body').innerHTML = `
+                <p class="text-slate-700">${escapeHtml(item.huraian)}</p>
+                <div class="bg-ubk-50 border border-ubk-100 rounded-2xl p-3.5">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-ubk-900 mb-2">Objektif Utama</p>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-4">
+                        ${item.objektif.map(o => `<li>${escapeHtml(o)}</li>`).join('')}
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Contoh Program Berkaitan</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${item.contoh.map(c => `<span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">${escapeHtml(c)}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+            document.getElementById('fokus-modal-opr-btn').onclick = () => {
+                closeModal('modal-fokus');
+                openOprFormModal(null, { fokus: item.tajuk });
+            };
+            openModal('modal-fokus');
+        }
+
+        /* Fungsi Muat Naik Imej Logo Sebenar dari Peranti Pengguna */
+        function handleCustomLogoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (customLogoObjectUrl) {
+                URL.revokeObjectURL(customLogoObjectUrl);
+            }
+            customLogoObjectUrl = URL.createObjectURL(file);
+            document.querySelectorAll('.custom-school-logo').forEach(img => {
+                img.src = customLogoObjectUrl;
+                img.classList.remove('hidden');
+            });
+            document.querySelectorAll('.default-school-logo').forEach(svg => {
+                svg.classList.add('hidden');
+            });
+            showToast('Logo imej sekolah berjaya dikemas kini!');
+        }
+
+        /* Jana HTML Logo Sekolah (Sama ada imej dimuat naik atau SVG rasmi) */
+        function getSchoolLogoHtml(sizeClass = 'w-16 h-16 sm:w-20 sm:h-20') {
+            if (customLogoObjectUrl) {
+                return `<img src="${customLogoObjectUrl}" alt="Logo Rasmi Sekolah Kebangsaan Ewa" class="${sizeClass} object-contain shrink-0">`;
+            }
+            return `<div class="${sizeClass} shrink-0"><svg class="w-full h-full" viewBox="0 0 220 245"><use href="#logo-sk-ewa"></use></svg></div>`;
+        }
+
+        /* Papar notifikasi toast */
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toast-msg');
+            msg.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2800);
+        }
+
+        /* Kawalan Tab Navigasi */
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === tabName;
+                if (isActive) {
+                    btn.className = 'tab-btn flex-1 whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-ubk-700 text-white shadow-sm';
+                } else {
+                    btn.className = 'tab-btn flex-1 whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-ubk-50';
+                }
+            });
+
+            const sections = ['fokus', 'aktiviti', 'opr', 'kertas'];
+            sections.forEach(sec => {
+                const el = document.getElementById('sec-' + sec);
+                if (!el) return;
+                if (tabName === 'semua' || tabName === sec) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+        }
+
+        /* Kemas kini Statistik */
+        function updateStats() {
+            document.getElementById('stat-aktiviti').textContent = aktivitiList.length;
+            document.getElementById('stat-opr').textContent = oprList.length;
+            document.getElementById('stat-kertas').textContent = kertasKerjaList.length;
+            document.getElementById('kertas-count-badge').textContent = kertasKerjaList.length + ' Fail';
+        }
+
+        /* Render Jalur Kad Aktiviti (Gaya Reka Bentuk B) */
+        function renderAktiviti() {
+            const container = document.getElementById('aktiviti-container');
+            container.innerHTML = aktivitiList.map(item => `
+                <button type="button" onclick="openAktivitiModal('${item.id}')"
+                    class="snap-start min-w-[185px] sm:min-w-[210px] text-left bg-gradient-to-br ${item.warna || 'from-ubk-800 to-purple-700'} text-white rounded-2xl p-4 shadow-md hover:shadow-lg active:scale-[0.98] transition shrink-0 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full mb-2.5">
+                            ${escapeHtml(item.kategori)}
+                        </span>
+                        <h3 class="text-sm font-extrabold leading-snug">
+                            ${escapeHtml(item.nama)}
+                        </h3>
+                        <p class="text-[11px] text-white/80 mt-1">
+                            ${escapeHtml(item.tarikh)}
+                        </p>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between text-[11px] font-bold text-amber-200">
+                        <span>Butiran & OPR</span>
+                        <span>&rarr;</span>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        /* Render Senarai One Page Report (OPR) */
+        function renderOprList() {
+            const container = document.getElementById('opr-list-container');
+            if (oprList.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-6 text-center border border-dashed border-ubk-300">
+                        <p class="text-sm font-bold text-slate-700">Belum ada One Page Report direkodkan.</p>
+                        <button type="button" onclick="openOprFormModal()" class="mt-3 px-4 py-2 rounded-xl bg-ubk-700 text-white text-xs font-bold">Bina OPR Pertama</button>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = oprList.map(opr => {
+                const statusBadge = opr.disahkanGb
+                    ? `<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Disahkan GB</span>`
+                    : opr.disemakHem
+                        ? `<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Disemak PK HEM</span>`
+                        : `<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Menunggu Semakan</span>`;
+
+                return `
+                    <div class="bg-white rounded-2xl p-4 border border-ubk-100 shadow-sm hover:border-ubk-300 transition">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-ubk-100 text-ubk-800">OPR</span>
+                                    ${statusBadge}
+                                </div>
+                                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
+                                    ${escapeHtml(opr.nama)}
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-1">
+                                    ${escapeHtml(opr.tarikh)} · ${escapeHtml(opr.tempat)}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                            <div class="text-[11px] text-slate-500">
+                                Pengesahan: <strong class="text-slate-700">PK HEM & Guru Besar</strong>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="openOprViewModal('${opr.id}')" class="px-3.5 py-2 rounded-xl bg-ubk-700 hover:bg-ubk-800 text-white text-xs font-bold shadow-sm transition active:scale-95">
+                                    Lihat & Cetak OPR
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* Render Senarai Kertas Kerja */
+        function renderKertasKerja() {
+            const container = document.getElementById('kertas-list-container');
+            container.innerHTML = kertasKerjaList.map(kk => {
+                const badgeClass = kk.jenis === 'PDF'
+                    ? 'bg-rose-100 text-rose-700'
+                    : kk.jenis === 'DOCX'
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : 'bg-ubk-100 text-ubk-800';
+                return `
+                    <button type="button" onclick="openKertasKerjaView('${kk.id}')"
+                        class="w-full text-left bg-white hover:bg-ubk-50/70 active:scale-[0.99] rounded-2xl px-4 py-3.5 border border-ubk-100 flex items-center justify-between gap-3 shadow-sm transition">
+                        <div class="min-w-0">
+                            <p class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">${escapeHtml(kk.tajuk)}</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5 truncate">${escapeHtml(kk.fokus)} · ${escapeHtml(kk.tarikh)} · ${escapeHtml(kk.jumlahKos)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-lg ${badgeClass}">${kk.jenis}</span>
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                            </svg>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        /* Modal Bina Kertas Kerja Baharu (Format 1.0 - 12.0) */
+        function openKertasFormModal() {
+            document.getElementById('form-kertas').reset();
+            openModal('modal-kertas-form');
+        }
+
+        document.getElementById('form-kertas').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nama = document.getElementById('kk-nama').value.trim();
+            const tema = document.getElementById('kk-tema').value.trim();
+            const fokus = document.getElementById('kk-fokus').value;
+            const tarikh = document.getElementById('kk-tarikh').value.trim();
+            const masa = document.getElementById('kk-masa').value.trim();
+            const kos = document.getElementById('kk-kos').value.trim();
+            const tempat = document.getElementById('kk-tempat').value.trim();
+            const sasaran = document.getElementById('kk-sasaran').value.trim();
+            const rasional = document.getElementById('kk-rasional').value.trim();
+            const objLines = document.getElementById('kk-objektif').value
+                .split('\n')
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            const newId = 'kk-' + Date.now();
+            const newKk = {
+                id: newId,
+                tajuk: nama,
+                tema: tema,
+                jenis: 'DOCX',
+                fokus: fokus,
+                tarikh: tarikh,
+                masa: masa,
+                tempat: tempat,
+                anjuran: 'Unit Bimbingan dan Kaunseling SK EWA dengan kerjasama Unit HEM',
+                sasaran: sasaran,
+                waktuRehat: 'Tahap 1: 9.45–10.15 pagi; Tahap 2: 10.15–10.45 pagi',
+                jumlahKos: kos,
+                jumlahPerkataan: 'Mengikut anggaran perbelanjaan yang diluluskan.',
+                tujuan: `Kertas kerja ini dikemukakan untuk pertimbangan dan kelulusan pihak pentadbir Sekolah Kebangsaan EWA bagi melaksanakan ${nama} serta meluluskan anggaran perbelanjaan sebanyak ${kos}.`,
+                rasional: rasional,
+                matlamat: `Mewujudkan pelaksanaan ${nama} yang berimpak positif, selamat, dan menyokong kesejahteraan murid Sekolah Kebangsaan EWA.`,
+                objektif: objLines.length ? objLines : ['Meningkatkan penyertaan aktif dan kesejahteraan murid.'],
+                fokusPengisian: [
+                    { teras: fokus, isi: `Pelaksanaan slot utama ${nama} mengikut tahap perkembangan murid.` }
+                ],
+                kaedah: 'Aktiviti dilaksanakan secara terancang melalui taklimat, bengkel/slot UBK dan aktiviti berkumpulan dengan pemantauan guru kelas serta guru bertugas.',
+                bajet: [
+                    { perkara: `Bahan & Keperluan Pelaksanaan ${nama}`, kuantiti: '1 pakej', seunit: kos.replace(/RM/gi, '').trim() || '0.00', jumlah: kos.replace(/RM/gi, '').trim() || '0.00' }
+                ],
+                notaBajet: 'Sumber peruntukan: tertakluk kepada kelulusan pihak pentadbir.',
+                keselamatan: [
+                    'Guru bertugas dan guru kelas memastikan pemantauan pergerakan murid serta rekod kehadiran.',
+                    'Peralatan aktiviti dipastikan selamat dan sesuai dengan tahap umur murid.'
+                ],
+                pemantauan: [
+                    'Guru pelaksana merekod kehadiran, penyertaan dan maklum balas ringkas murid.',
+                    'AJK Fotografi dan Dokumentasi menyediakan rekod bergambar dan One Page Report (OPR).'
+                ],
+                penutup: `Diharapkan ${nama} ini dapat dilaksanakan dengan lancar melalui kerjasama semua warga sekolah. Pertimbangan dan kelulusan pihak pentadbir amatlah dihargai.`,
+                ajkPelaksana: [
+                    { namaJK: '1. Pengacara Majlis & Bacaan Doa', ahli: 'AJK Pengacara Sekolah', tugas: 'Mengacarakan majlis dan memimpin bacaan doa.' },
+                    { namaJK: '2. Siaraya & Teknikal', ahli: 'AJK Siaraya SK EWA', tugas: 'Menyediakan mikrofon, audio rasmi dan peralatan teknikal.' },
+                    { namaJK: '3. Disiplin & Keselamatan', ahli: 'Guru Bertugas & Guru Kelas', tugas: 'Mengawal pergerakan dan keselamatan murid.' },
+                    { namaJK: '4. Fotografi & Dokumentasi', ahli: 'AJK Dokumentasi UBK', tugas: 'Merakam gambar dan menyediakan OPR rasmi.' }
+                ],
+                tentatif: [
+                    { hari: tarikh, masa: masa, aktiviti: `Pendaftaran, perasmian, pengisian utama ${nama}, sesi refleksi & bersurai.` }
+                ]
+            };
+
+            kertasKerjaList.unshift(newKk);
+            saveState();
+            renderKertasKerja();
+            updateStats();
+            closeModal('modal-kertas-form');
+            showToast('Kertas kerja baharu berjaya dijana mengikut format rasmi!');
+            openKertasKerjaView(newId);
+        });
+
+        /* Modal Perincian Aktiviti */
+        function openAktivitiModal(id) {
+            const item = aktivitiList.find(a => a.id === id);
+            if (!item) return;
+            document.getElementById('akt-modal-kategori').textContent = item.kategori;
+            document.getElementById('akt-modal-title').textContent = item.nama;
+            document.getElementById('akt-modal-body').innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                    <div class="p-3 rounded-xl bg-ubk-50 border border-ubk-100">
+                        <span class="text-[10px] font-bold uppercase text-ubk-700 block">Fokus Utama UBK</span>
+                        <span class="font-bold text-slate-900">${escapeHtml(item.fokus)}</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-[10px] font-bold uppercase text-slate-500 block">Tarikh Cadangan</span>
+                        <span class="font-bold text-slate-900">${escapeHtml(item.tarikh)}</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2">
+                        <span class="text-[10px] font-bold uppercase text-slate-500 block">Sasaran Murid</span>
+                        <span class="font-bold text-slate-900">${escapeHtml(item.sasaran)}</span>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-ubk-800 mb-1">Ringkasan Aktiviti</p>
+                    <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(item.ringkasan)}</p>
+                </div>
+            `;
+            document.getElementById('akt-modal-opr-btn').onclick = () => {
+                closeModal('modal-aktiviti');
+                openOprFormModal(null, {
+                    nama: item.nama,
+                    fokus: item.fokus,
+                    tarikh: item.tarikh,
+                    sasaran: item.sasaran,
+                    ringkasan: item.ringkasan
+                });
+            };
+            openModal('modal-aktiviti');
+        }
+
+        /* Modal Tambah Aktiviti */
+        function openAddAktivitiModal() {
+            document.getElementById('form-add-aktiviti').reset();
+            openModal('modal-add-aktiviti');
+        }
+
+        document.getElementById('form-add-aktiviti').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fokus = document.getElementById('in-akt-fokus').value;
+            const kategoriMap = {
+                'Pembangunan & Pengembangan Sahsiah Diri Murid': 'Sahsiah',
+                'Peningkatan Disiplin Diri Murid': 'Disiplin',
+                'Pendidikan Kerjaya Murid': 'Kerjaya',
+                'Psikososial & Kesejahteraan Mental Murid': 'Psikososial & Mental'
+            };
+            const warnaMap = {
+                'Sahsiah': 'from-amber-600 to-amber-500',
+                'Disiplin': 'from-emerald-700 to-teal-600',
+                'Kerjaya': 'from-fuchsia-700 to-ubk-700',
+                'Psikososial & Mental': 'from-ubk-800 to-purple-700'
+            };
+            const kat = kategoriMap[fokus] || 'UBK';
+            const newAkt = {
+                id: 'akt-' + Date.now(),
+                nama: document.getElementById('in-akt-nama').value.trim(),
+                kategori: kat,
+                fokus: fokus,
+                tarikh: document.getElementById('in-akt-tarikh').value.trim(),
+                sasaran: document.getElementById('in-akt-sasaran').value.trim(),
+                ringkasan: document.getElementById('in-akt-ringkasan').value.trim(),
+                warna: warnaMap[kat]
+            };
+            aktivitiList.unshift(newAkt);
+            saveState();
+            renderAktiviti();
+            updateStats();
+            closeModal('modal-add-aktiviti');
+            showToast('Cadangan aktiviti berjaya ditambah!');
+        });
+
+        /* Modal Borang Bina / Sunting One Page Report (OPR) */
+        function openOprFormModal(editId = null, prefill = null) {
+            const form = document.getElementById('form-opr');
+            form.reset();
+            document.getElementById('opr-edit-id').value = editId || '';
+            document.getElementById('opr-form-heading').textContent = editId ? 'Sunting One Page Report (OPR)' : 'Bina One Page Report (OPR)';
+
+            if (editId) {
+                const opr = oprList.find(o => o.id === editId);
+                if (opr) {
+                    document.getElementById('opr-nama').value = opr.nama;
+                    document.getElementById('opr-fokus').value = opr.fokus;
+                    document.getElementById('opr-tarikh').value = opr.tarikh;
+                    document.getElementById('opr-masa').value = opr.masa;
+                    document.getElementById('opr-tempat').value = opr.tempat;
+                    document.getElementById('opr-sasaran').value = opr.sasaran;
+                    document.getElementById('opr-objektif').value = opr.objektif;
+                    document.getElementById('opr-ringkasan').value = opr.ringkasan;
+                    document.getElementById('opr-impak').value = opr.impak;
+                    document.getElementById('opr-penambahbaikan').value = opr.penambahbaikan;
+                }
+            } else if (prefill) {
+                if (prefill.nama) document.getElementById('opr-nama').value = prefill.nama;
+                if (prefill.fokus) document.getElementById('opr-fokus').value = prefill.fokus;
+                if (prefill.tarikh) document.getElementById('opr-tarikh').value = prefill.tarikh;
+                if (prefill.sasaran) document.getElementById('opr-sasaran').value = prefill.sasaran;
+                if (prefill.ringkasan) document.getElementById('opr-ringkasan').value = prefill.ringkasan;
+            }
+            openModal('modal-opr-form');
+        }
+
+        document.getElementById('form-opr').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const editId = document.getElementById('opr-edit-id').value;
+            const payload = {
+                nama: document.getElementById('opr-nama').value.trim(),
+                fokus: document.getElementById('opr-fokus').value,
+                tarikh: document.getElementById('opr-tarikh').value.trim(),
+                masa: document.getElementById('opr-masa').value.trim(),
+                tempat: document.getElementById('opr-tempat').value.trim(),
+                sasaran: document.getElementById('opr-sasaran').value.trim(),
+                objektif: document.getElementById('opr-objektif').value.trim(),
+                ringkasan: document.getElementById('opr-ringkasan').value.trim(),
+                impak: document.getElementById('opr-impak').value.trim(),
+                penambahbaikan: document.getElementById('opr-penambahbaikan').value.trim()
+            };
+
+            let targetId = editId;
+            if (editId) {
+                const idx = oprList.findIndex(o => o.id === editId);
+                if (idx !== -1) {
+                    oprList[idx] = { ...oprList[idx], ...payload };
+                }
+                showToast('One Page Report berjaya dikemas kini!');
+            } else {
+                targetId = 'opr-' + Date.now();
+                oprList.unshift({
+                    id: targetId,
+                    ...payload,
+                    disemakHem: false,
+                    tarikhSemakHem: '',
+                    disahkanGb: false,
+                    tarikhSahGb: ''
+                });
+                showToast('One Page Report baharu berjaya disimpan!');
+            }
+
+            saveState();
+            renderOprList();
+            updateStats();
+            closeModal('modal-opr-form');
+            openOprViewModal(targetId);
+        });
+        /* Blok Pengesahan Rasmi (Wajib ada pada setiap laporan: GBK, PK HEM & Guru Besar) */
+        function buildPengesahanHtml(disemakHem, tarikhSemakHem, disahkanGb, tarikhSahGb) {
+            return `
+                <div class="mt-6 pt-5 border-t-2 border-ubk-900 print-break-inside-avoid">
+                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-ubk-900 mb-4">
+                        Pengesahan Laporan Rasmi — Sekolah Kebangsaan EWA
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                        <!-- Disediakan oleh -->
+                        <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/70 flex flex-col justify-between">
+                            <div>
+                                <p class="text-[11px] font-bold text-slate-500">Disediakan oleh:</p>
+                                <div class="h-10 flex items-end">
+                                    <span class="text-[11px] italic text-ubk-700 font-semibold">Unit Bimbingan & Kaunseling</span>
+                                </div>
+                            </div>
+                            <div class="border-t border-slate-300 pt-2 mt-2">
+                                <p class="font-extrabold text-slate-900 uppercase">PUAN ANIS NABILA BINTI ZAILANI</p>
+                                <p class="text-[11px] text-slate-600">Guru Bimbingan & Kaunseling</p>
+                                <p class="text-[10px] text-slate-500">Sekolah Kebangsaan EWA</p>
+                            </div>
+                        </div>
+
+                        <!-- Disemak oleh PK HEM: Ashaliza binti Ab. Hamid -->
+                        <div class="border border-ubk-200 rounded-xl p-3.5 bg-ubk-50/40 flex flex-col justify-between">
+                            <div>
+                                <p class="text-[11px] font-bold text-slate-500">Disemak oleh:</p>
+                                <div class="h-10 flex items-center">
+                                    ${disemakHem
+                                        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-extrabold border border-emerald-300">&#10003; Disemak (${escapeHtml(tarikhSemakHem)})</span>`
+                                        : `<span class="text-[11px] text-slate-400 italic">........................................</span>`
+                                    }
+                                </div>
+                            </div>
+                            <div class="border-t border-slate-300 pt-2 mt-2">
+                                <p class="font-extrabold text-slate-900 uppercase">PUAN ASHALIZA BINTI AB. HAMID</p>
+                                <p class="text-[11px] text-slate-600">Penolong Kanan Hal Ehwal Murid</p>
+                                <p class="text-[10px] text-slate-500">Sekolah Kebangsaan EWA</p>
+                            </div>
+                        </div>
+
+                        <!-- Disahkan oleh Guru Besar: Ibrahim bin Abdullah -->
+                        <div class="border border-ubk-200 rounded-xl p-3.5 bg-ubk-50/40 flex flex-col justify-between">
+                            <div>
+                                <p class="text-[11px] font-bold text-slate-500">Disahkan oleh:</p>
+                                <div class="h-10 flex items-center">
+                                    ${disahkanGb
+                                        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-extrabold border border-emerald-300">&#10003; Disahkan (${escapeHtml(tarikhSahGb)})</span>`
+                                        : `<span class="text-[11px] text-slate-400 italic">........................................</span>`
+                                    }
+                                </div>
+                            </div>
+                            <div class="border-t border-slate-300 pt-2 mt-2">
+                                <p class="font-extrabold text-slate-900 uppercase">ENCIK IBRAHIM BIN ABDULLAH</p>
+                                <p class="text-[11px] text-slate-600">Guru Besar</p>
+                                <p class="text-[10px] text-slate-500">Sekolah Kebangsaan EWA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* Paparan Rasmi One Page Report (OPR) */
+        function openOprViewModal(id) {
+            const opr = oprList.find(o => o.id === id);
+            if (!opr) return;
+            activeOprId = id;
+            currentDocTitle = 'OPR_' + opr.nama.replace(/[^a-zA-Z0-9]+/g, '_');
+
+            document.getElementById('doc-modal-badge').textContent = 'OPR RASMI';
+            document.getElementById('btn-opr-edit').classList.remove('hidden');
+            document.getElementById('opr-approval-bar').classList.remove('hidden');
+
+            document.getElementById('btn-opr-edit').onclick = () => {
+                closeModal('modal-opr-view');
+                openOprFormModal(id);
+            };
+
+            document.getElementById('btn-approve-hem').onclick = () => {
+                opr.disemakHem = !opr.disemakHem;
+                opr.tarikhSemakHem = opr.disemakHem ? getTarikhHariIni() : '';
+                saveState();
+                renderOprList();
+                openOprViewModal(id);
+                showToast(opr.disemakHem ? 'Disemak oleh PK HEM (Puan Ashaliza binti Ab. Hamid)' : 'Semakan PK HEM dibatalkan');
+            };
+
+            document.getElementById('btn-approve-gb').onclick = () => {
+                opr.disahkanGb = !opr.disahkanGb;
+                opr.tarikhSahGb = opr.disahkanGb ? getTarikhHariIni() : '';
+                if (opr.disahkanGb && !opr.disemakHem) {
+                    opr.disemakHem = true;
+                    opr.tarikhSemakHem = getTarikhHariIni();
+                }
+                saveState();
+                renderOprList();
+                openOprViewModal(id);
+                showToast(opr.disahkanGb ? 'Disahkan oleh Guru Besar (Encik Ibrahim bin Abdullah)' : 'Pengesahan Guru Besar dibatalkan');
+            };
+
+            document.getElementById('print-area').innerHTML = `
+                <!-- Pengepala Rasmi OPR dengan Logo SK Ewa & Warna UBK -->
+                <div class="flex items-center gap-4 pb-4 border-b-4 border-ubk-800">
+                    ${getSchoolLogoHtml('w-16 h-16 sm:w-20 sm:h-20')}
+                    <div class="flex-1 min-w-0">
+                        <p class="text-[11px] font-extrabold uppercase tracking-widest text-ubk-700">Unit Bimbingan dan Kaunseling</p>
+                        <h2 class="text-lg sm:text-2xl font-extrabold text-ubk-950 uppercase leading-tight">Sekolah Kebangsaan EWA</h2>
+                        <div class="inline-block mt-1 px-3 py-0.5 rounded-md bg-ubk-800 text-amber-300 text-xs font-extrabold tracking-wide uppercase">
+                            One Page Report (OPR) Program Dilaksanakan
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jadual Maklumat Program -->
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                    <div class="p-3 rounded-xl bg-ubk-50 border border-ubk-100 sm:col-span-2">
+                        <span class="text-[10px] font-bold uppercase text-ubk-700 block">Nama Program</span>
+                        <span class="text-sm sm:text-base font-extrabold text-ubk-950">${escapeHtml(opr.nama)}</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-[10px] font-bold uppercase text-slate-500 block">Fokus Utama UBK</span>
+                        <span class="font-bold text-slate-900">${escapeHtml(opr.fokus)}</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-[10px] font-bold uppercase text-slate-500 block">Tarikh & Hari</span>
+                        <span class="font-bold text-slate-900">${escapeHtml(opr.tarikh)}</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-[10px] font-bold uppercase text-slate-500 block">Masa & Tempat</span>
+                        <span class="font-bold text-slate-900">${escapeHtml(opr.masa)} · ${escapeHtml(opr.tempat)}</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-[10px] font-bold uppercase text-slate-500 block">Sasaran & Kehadiran</span>
+                        <span class="font-bold text-slate-900">${escapeHtml(opr.sasaran)}</span>
+                    </div>
+                </div>
+
+                <!-- Perincian Laporan -->
+                <div class="mt-4 space-y-3 text-xs sm:text-sm">
+                    <div class="p-3.5 rounded-xl border border-slate-200">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-ubk-800 mb-1">Objektif Program</h4>
+                        <p class="text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(opr.objektif)}</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl border border-slate-200">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-ubk-800 mb-1">Ringkasan Pelaksanaan Aktiviti</h4>
+                        <p class="text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(opr.ringkasan)}</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1">Kekuatan & Impak</h4>
+                            <p class="text-slate-700 leading-relaxed">${escapeHtml(opr.impak)}</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/40">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1">Cadangan Penambahbaikan</h4>
+                            <p class="text-slate-700 leading-relaxed">${escapeHtml(opr.penambahbaikan)}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ruangan Pengesahan Rasmi -->
+                ${buildPengesahanHtml(opr.disemakHem, opr.tarikhSemakHem, opr.disahkanGb, opr.tarikhSahGb)}
+            `;
+
+            openModal('modal-opr-view');
+        }
+
+        /* Paparan Rasmi Kertas Kerja (Mengikut Format Rasmi 1.0 - 12.0 + Pengesahan & Lampiran A/B SK EWA) */
+        function openKertasKerjaView(id) {
+            const kk = kertasKerjaList.find(k => k.id === id);
+            if (!kk) return;
+            currentDocTitle = 'Kertas_Kerja_' + kk.tajuk.replace(/[^a-zA-Z0-9]+/g, '_');
+
+            document.getElementById('doc-modal-badge').textContent = 'KERTAS KERJA RASMI';
+            document.getElementById('btn-opr-edit').classList.add('hidden');
+            document.getElementById('opr-approval-bar').classList.add('hidden');
+
+            document.getElementById('print-area').innerHTML = `
+                <!-- MUKA PENGEPALA RASMI KERTAS KERJA SK EWA -->
+                <div class="text-center pb-5 border-b-4 border-ubk-800">
+                    <div class="flex justify-center mb-3">
+                        ${getSchoolLogoHtml('w-20 h-20 sm:w-24 sm:h-24')}
+                    </div>
+                    <p class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-ubk-950">SEKOLAH KEBANGSAAN EWA</p>
+                    <p class="text-xs font-bold uppercase tracking-widest text-ubk-700 mt-0.5">UNIT BIMBINGAN DAN KAUNSELING</p>
+                    <div class="inline-block mt-2.5 px-4 py-1 rounded-md bg-ubk-800 text-amber-300 text-xs font-extrabold uppercase tracking-widest">
+                        KERTAS KERJA
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 uppercase mt-2.5 leading-snug">
+                        ${escapeHtml(kk.tajuk)}
+                    </h2>
+                    <p class="text-xs sm:text-sm font-bold italic text-ubk-700 mt-1">“${escapeHtml(kk.tema)}”</p>
+
+                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-left text-xs bg-ubk-50/70 border border-ubk-100 rounded-2xl p-3.5">
+                        <div><strong class="text-ubk-900 uppercase">Tarikh:</strong> ${escapeHtml(kk.tarikh)}</div>
+                        <div><strong class="text-ubk-900 uppercase">Masa:</strong> ${escapeHtml(kk.masa)}</div>
+                        <div><strong class="text-ubk-900 uppercase">Tempat:</strong> ${escapeHtml(kk.tempat)}</div>
+                        <div><strong class="text-ubk-900 uppercase">Anjuran:</strong> ${escapeHtml(kk.anjuran)}</div>
+                        <div class="sm:col-span-2"><strong class="text-ubk-900 uppercase">Sasaran:</strong> ${escapeHtml(kk.sasaran)}</div>
+                    </div>
+                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mt-3">
+                        DIKEMUKAKAN UNTUK PERTIMBANGAN DAN KELULUSAN PENTADBIR
+                    </p>
+                </div>
+
+                <!-- KANDUNGAN BERSTRUKTUR 1.0 HINGGA 12.0 -->
+                <div class="mt-5 space-y-4 text-xs sm:text-sm leading-relaxed text-slate-800">
+                    <div>
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase text-ubk-900 border-b border-ubk-100 pb-1 mb-1.5">1.0 TUJUAN</h3>
+                        <p>${escapeHtml(kk.tujuan)}</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase text-ubk-900 border-b border-ubk-100 pb-1 mb-1.5">2.0 PENGENALAN DAN RASIONAL</h3>
+                        <p class="whitespace-pre-line">${escapeHtml(kk.rasional)}</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase text-ubk-900 border-b border-ubk-100 pb-1 mb-1.5">3.0 MATLAMAT</h3>
+                        <p>${escapeHtml(kk.matlamat)}</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase text-ubk-900 border-b border-ubk-100 pb-1 mb-1.5">4.0 OBJEKTIF</h3>
+                        <ol class="space-y-1 pl-1">
+                            ${kk.objektif.map((o, i) => `<li><strong class="text-ubk-800">4.${i + 1}</strong> &nbsp;${escapeHtml(o)}</li>`).join('')}
+                        </ol>
+                    </div>
+
+                    <div class="print-break-inside-avoid">
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase text-ubk-900 border-b border-ubk-100 pb-1 mb-2">5.0 BUTIRAN PELAKSANAAN</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse border border-slate-300 text-xs">
+                                <thead>
+                                    <tr class="bg-ubk-900 text-white">
+                                        <th class="border border-slate-300 px-3 py-2 text-left w-1/3">Perkara</th>
+                                        <th class="border border-slate-300 px-3 py-2 text-left">Maklumat</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5 font-bold bg-slate-50">Nama program</td><td class="border border-slate-300 px-3 py-1.5">${escapeHtml(kk.tajuk)}</td></tr>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5 font-bold bg-slate-50">Tema</td><td class="border border-slate-300 px-3 py-1.5">${escapeHtml(kk.tema)}</td></tr>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5 font-bold bg-slate-50">Tarikh / hari</td><td class="border border-slate-300 px-3 py-1.5">${escapeHtml(kk.tarikh)}</td></tr>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5 font-bold bg-slate-50">Masa</td><td class="border border-slate-300 px-3 py-1.5">${escapeHtml(kk.masa)}</td></tr>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5 font-bold bg-slate-50">Tempat</td><td class="border border-slate-300 px-3 py-1.5">${escapeHtml(kk.tempat)}</td></tr>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5 font-bold bg-slate-50">Anjuran</td><td class="border border-slate-300 px-3 py-1.5">${escapeHtml(kk.anjuran)}</td></tr>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5 font-bold bg-slate-50">Sasaran</td><td class="border border-slate-300 px-3 py-1.5">${escapeHtml(kk.sasaran)}</td></tr>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5 font-bold bg-slate-50">Waktu rehat</td><td class="border border-slate-300 px-3 py-1.5">${escapeHtml(kk.waktuRehat)}</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="print-break-inside-avoid">
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase text-ubk-900 border-b border-ubk-100 pb-1 mb-2">6.0 FOKUS DAN KAEDAH PELAKSANAAN</h3>
+                        <div class="overflow-x-auto mb-2.5">
+                            <table class="w-full border-collapse border border-slate-300 text-xs">
+                                <thead>
+                                    <tr class="bg-ubk-800 text-white">
+                                        <th class="border border-slate-300 px-3 py-2 text-left w-2/5">Fokus perkhidmatan UBK</th>
+                                        <th class="border border-slate-300 px-3 py-2 text-left">Pengisian program</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${kk.fokusPengisian.map(fp => `
+                                        <tr>
+                                            <td class="border border-slate-300 px-3 py-1.5 font-bold bg-ubk-50/50">${escapeHtml(fp.teras)}</td>
+                                            <td class="border border-slate-300 px-3 py-1.5">${escapeHtml(fp.isi)}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>${escapeHtml(kk.kaedah)}</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase text-ubk-900 border-b border-ubk-100 pb-1 mb-1.5">7.0 JAWATANKUASA PELAKSANAAN</h3>
+                        <p>Senarai Jawatankuasa Induk dan Jawatankuasa Pelaksana serta bidang tugas adalah seperti di <strong>Lampiran A</strong>. Pelantikan dan agihan tugas tertakluk kepada pengesahan pentadbir.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase text-ubk-900 border-b border-ubk-100 pb-1 mb-1.5">8.0 TENTATIF PROGRAM</h3>
+                        <p>Jadual pelaksanaan terperinci disediakan di <strong>Lampiran B</strong>.</p>
+                    </div>
+
+                    <div class="print-break-inside-avoid">
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase text-ubk-900 border-b border-ubk-100 pb-1 mb-2">9.0 ANGGARAN PERBELANJAAN</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse border border-slate-300 text-xs">
+                                <thead>
+                                    <tr class="bg-ubk-900 text-white">
+                                        <th class="border border-slate-300 px-2.5 py-2 text-center w-10">Bil.</th>
+                                        <th class="border border-slate-300 px-2.5 py-2 text-left">Perkara / tujuan</th>
+                                        <th class="border border-slate-300 px-2.5 py-2 text-left">Kuantiti</th>
+                                        <th class="border border-slate-300 px-2.5 py-2 text-right">Harga seunit (RM)</th>
+                                        <th class="border border-slate-300 px-2.5 py-2 text-right">Jumlah (RM)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${kk.bajet.map((b, i) => `
+                                        <tr>
+                                            <td class="border border-slate-300 px-2.5 py-1.5 text-center">${i + 1}</td>
+                                            <td class="border border-slate-300 px-2.5 py-1.5">${escapeHtml(b.perkara)}</td>
+                                            <td class="border border-slate-300 px-2.5 py-1.5">${escapeHtml(b.kuantiti)}</td>
+                                            <td class="border border-slate-300 px-2.5 py-1.5 text-right">${escapeHtml(b.seunit)}</td>
+                                            <td class="border border-slate-300 px-2.5 py-1.5 text-right font-semibold">${escapeHtml(b.jumlah)}</td>
+                                        </tr>
+                                    `).join('')}
+                                    <tr class="bg-ubk-50 font-extrabold">
+                                        <td colspan="4" class="border border-slate-300 px-2.5 py-2 text-right uppercase text-ubk-950">JUMLAH KESELURUHAN</td>
+                                        <td class="border border-slate-300 px-2.5 py-2 text-right text-ubk-950">${escapeHtml(kk.jumlahKos)}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-xs font-bold mt-2">Ringgit Malaysia: ${escapeHtml(kk.jumlahPerkataan)}</p>
+                        <p class="text-xs text-slate-600 mt-1">${escapeHtml(kk.notaBajet)}</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase text-ubk-900 border-b border-ubk-100 pb-1 mb-1.5">10.0 PENGURUSAN KESELAMATAN DAN KEBAJIKAN MURID</h3>
+                        <ol class="space-y-1 pl-1">
+                            ${kk.keselamatan.map((s, i) => `<li><strong class="text-ubk-800">10.${i + 1}</strong> &nbsp;${escapeHtml(s)}</li>`).join('')}
+                        </ol>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase text-ubk-900 border-b border-ubk-100 pb-1 mb-1.5">11.0 PEMANTAUAN, PENILAIAN DAN DOKUMENTASI</h3>
+                        <ol class="space-y-1 pl-1">
+                            ${kk.pemantauan.map((p, i) => `<li><strong class="text-ubk-800">11.${i + 1}</strong> &nbsp;${escapeHtml(p)}</li>`).join('')}
+                        </ol>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase text-ubk-900 border-b border-ubk-100 pb-1 mb-1.5">12.0 PENUTUP</h3>
+                        <p>${escapeHtml(kk.penutup)}</p>
+                    </div>
+
+                    <!-- PENGESAHAN DAN KELULUSAN (FORMAT RASMI KERTAS KERJA SK EWA) -->
+                    <div class="mt-6 pt-4 border-t-2 border-ubk-900 print-break-inside-avoid text-xs space-y-4">
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase text-ubk-950">PENGESAHAN DAN KELULUSAN</h3>
+
+                        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
+                            <p class="font-bold text-slate-600">Disediakan oleh:</p>
+                            <p class="mt-4 text-slate-700">Tandatangan: _______________________________________ &nbsp;&nbsp;&nbsp; Tarikh: __________________</p>
+                            <p class="font-extrabold text-slate-900 uppercase mt-2">PUAN ANIS NABILA BINTI ZAILANI</p>
+                            <p class="text-slate-600">Guru Bimbingan dan Kaunseling / Penyelaras Program</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl border border-ubk-200 bg-ubk-50/40">
+                            <p class="font-bold text-slate-600">Disemak oleh:</p>
+                            <p class="mt-4 text-slate-700">Tandatangan: _______________________________________ &nbsp;&nbsp;&nbsp; Tarikh: __________________</p>
+                            <p class="font-extrabold text-slate-900 uppercase mt-2">PUAN ASHALIZA BINTI AB. HAMID</p>
+                            <p class="text-slate-600">Penolong Kanan Hal Ehwal Murid</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl border border-ubk-300 bg-white">
+                            <p class="font-bold text-ubk-950 mb-2">
+                                Keputusan: &nbsp;&nbsp; &#9744; Diluluskan &nbsp;&nbsp;&nbsp;&nbsp; &#9744; Diluluskan dengan pindaan &nbsp;&nbsp;&nbsp;&nbsp; &#9744; Tidak diluluskan
+                            </p>
+                            <p class="font-bold text-slate-600 mt-2">Diluluskan oleh:</p>
+                            <p class="mt-4 text-slate-700">Tandatangan: _______________________________________ &nbsp;&nbsp;&nbsp; Tarikh: __________________</p>
+                            <p class="font-extrabold text-slate-900 uppercase mt-2">ENCIK IBRAHIM BIN ABDULLAH</p>
+                            <p class="text-slate-600">Guru Besar, Sekolah Kebangsaan EWA</p>
+                            <p class="mt-3 text-slate-700">Catatan: ______________________________________________________________________</p>
+                        </div>
+                    </div>
+
+                    <!-- LAMPIRAN A: JAWATANKUASA INDUK & PELAKSANA -->
+                    <div class="pt-5 border-t-2 border-dashed border-slate-300 print-page-break">
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase text-ubk-950 mb-2">LAMPIRAN A — JAWATANKUASA INDUK DAN PELAKSANA</h3>
+                        <p class="text-xs font-bold text-ubk-800 mb-1.5">A. Jawatankuasa Induk</p>
+                        <div class="overflow-x-auto mb-3">
+                            <table class="w-full border-collapse border border-slate-300 text-xs">
+                                <thead>
+                                    <tr class="bg-ubk-900 text-white">
+                                        <th class="border border-slate-300 px-3 py-1.5 text-left w-1/3">Jawatan</th>
+                                        <th class="border border-slate-300 px-3 py-1.5 text-left">Nama penuh dan jawatan hakiki</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${JAWATANKUASA_INDUK_SK_EWA.map(j => `
+                                        <tr>
+                                            <td class="border border-slate-300 px-3 py-1.5 font-bold bg-slate-50">${escapeHtml(j.jawatan)}</td>
+                                            <td class="border border-slate-300 px-3 py-1.5"><strong>${escapeHtml(j.nama)}</strong> — ${escapeHtml(j.hakiki)}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="text-xs font-bold text-ubk-800 mb-1.5">B. Jawatankuasa Pelaksana</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse border border-slate-300 text-xs">
+                                <thead>
+                                    <tr class="bg-ubk-800 text-white">
+                                        <th class="border border-slate-300 px-2.5 py-1.5 text-left w-1/4">Bil. / Jawatankuasa</th>
+                                        <th class="border border-slate-300 px-2.5 py-1.5 text-left w-1/3">Nama guru / AJK</th>
+                                        <th class="border border-slate-300 px-2.5 py-1.5 text-left">Bidang tugas</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${kk.ajkPelaksana.map(a => `
+                                        <tr>
+                                            <td class="border border-slate-300 px-2.5 py-1.5 font-bold bg-slate-50">${escapeHtml(a.namaJK)}</td>
+                                            <td class="border border-slate-300 px-2.5 py-1.5">${escapeHtml(a.ahli)}</td>
+                                            <td class="border border-slate-300 px-2.5 py-1.5">${escapeHtml(a.tugas)}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- LAMPIRAN B: TENTATIF PROGRAM -->
+                    <div class="pt-4 print-break-inside-avoid">
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase text-ubk-950 mb-2">LAMPIRAN B — TENTATIF PROGRAM</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse border border-slate-300 text-xs">
+                                <thead>
+                                    <tr class="bg-ubk-900 text-white">
+                                        <th class="border border-slate-300 px-2.5 py-1.5 text-left w-1/4">Tarikh / Hari</th>
+                                        <th class="border border-slate-300 px-2.5 py-1.5 text-left w-1/5">Masa</th>
+                                        <th class="border border-slate-300 px-2.5 py-1.5 text-left">Ringkasan Aktiviti</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${kk.tentatif.map(t => `
+                                        <tr>
+                                            <td class="border border-slate-300 px-2.5 py-1.5 font-bold bg-slate-50">${escapeHtml(t.hari)}</td>
+                                            <td class="border border-slate-300 px-2.5 py-1.5">${escapeHtml(t.masa)}</td>
+                                            <td class="border border-slate-300 px-2.5 py-1.5">${escapeHtml(t.aktiviti)}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            openModal('modal-opr-view');
+        }
+
+        /* Fungsi Cetak / Simpan PDF yang Diperbaiki (Selesaikan Isu Modal & iFrame) */
+        function printCurrentDocument() {
+            const source = document.getElementById('print-area');
+            const mount = document.getElementById('print-mount');
+            if (!source || !mount) return;
+
+            /* Salin dokumen ke kontena cetakan bebas-modal di akar body */
+            mount.innerHTML = source.innerHTML;
+
+            /* Cuba buka tetingkap cetakan bersih dahulu (berfungsi lancar di pelayar desktop/mudah alih) */
+            try {
+                const svgDefs = document.querySelector('svg defs') ? document.querySelector('svg defs').outerHTML : '';
+                const printWin = window.open('', '_blank', 'width=900,height=1000');
+                if (printWin) {
+                    printWin.document.open();
+                    printWin.document.write(`
+                        <!DOCTYPE html>
+                        <html lang="ms">
+                        <head>
+                            <meta charset="UTF-8">
+                            <title>${escapeHtml(currentDocTitle)}</title>
+                            <script src="https://cdn.tailwindcss.com"><\/script>
+                            <style>
+                                @page { size: A4 portrait; margin: 14mm; }
+                                body { font-family: Arial, sans-serif; color: #0F172A; background: #FFFFFF; padding: 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                                table { border-collapse: collapse; width: 100%; }
+                                .print-break-inside-avoid { break-inside: avoid; page-break-inside: avoid; }
+                                .print-page-break { break-before: page; page-break-before: always; }
+                            </style>
+                        </head>
+                        <body>
+                            <svg style="display:none;" aria-hidden="true">${svgDefs}</svg>
+                            ${source.innerHTML}
+                            <script>
+                                window.onload = function() {
+                                    setTimeout(function() {
+                                        window.focus();
+                                        window.print();
+                                    }, 450);
+                                };
+                            <\/script>
+                        </body>
+                        </html>
+                    `);
+                    printWin.document.close();
+                    showToast('Dialog cetakan dibuka. Pilih "Simpan sebagai PDF" atau pencetak.');
+                    return;
+                }
+            } catch (err) {
+                /* Jatuh balik ke cetakan dalam halaman jika tetingkap baharu disekat */
+            }
+
+            /* Fallback: Cetak terus menggunakan #print-mount dalam halaman yang sama */
+            window.focus();
+            setTimeout(() => {
+                window.print();
+            }, 150);
+            showToast('Membuka cetakan... Jika disekat pelayar, guna butang Muat Turun Word (.doc).');
+        }
+
+        /* Fungsi Muat Turun Terus ke Fail Microsoft Word (.doc) untuk Semua Dokumen */
+        function downloadCurrentDocumentAsWord() {
+            const source = document.getElementById('print-area');
+            if (!source) return;
+
+            /* Tukar elemen <use href="#logo-sk-ewa"> kepada SVG penuh supaya dipaparkan dalam Word */
+            const clone = source.cloneNode(true);
+            const logoGroup = document.getElementById('logo-sk-ewa');
+            if (logoGroup) {
+                clone.querySelectorAll('svg').forEach(svg => {
+                    if (svg.querySelector('use[href="#logo-sk-ewa"]')) {
+                        svg.innerHTML = logoGroup.innerHTML;
+                        svg.setAttribute('width', '80');
+                        svg.setAttribute('height', '88');
+                    }
+                });
+            }
+
+            const wordHtml = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                      xmlns:w="urn:schemas-microsoft-com:office:word"
+                      xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="utf-8">
+                    <title>${escapeHtml(currentDocTitle)}</title>
+                    <style>
+                        body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #111827; line-height: 1.45; }
+                        h2 { font-size: 15pt; color: #2E1065; margin: 4px 0; }
+                        h3 { font-size: 11.5pt; color: #2E1065; border-bottom: 1px solid #DDD6FE; padding-bottom: 3px; margin-top: 14px; }
+                        table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 10pt; }
+                        th { background-color: #2E1065; color: #FFFFFF; border: 1px solid #94A3B8; padding: 6px; text-align: left; }
+                        td { border: 1px solid #94A3B8; padding: 6px; vertical-align: top; }
+                        p { margin: 5px 0; }
+                    </style>
+                </head>
+                <body>
+                    ${clone.innerHTML}
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${currentDocTitle}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Dokumen Word (.doc) sedang dimuat turun!');
+        }
+
+        /* Modal "Lihat secara dalam talian" */
+        function openOnlinePortalModal() {
+            openModal('modal-online');
+        }
+
+        /* Salin Pautan menggunakan document.execCommand('copy') untuk keserasian iFrame */
+        function copyShareUrl() {
+            const input = document.getElementById('portal-share-url');
+            input.select();
+            input.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('Pautan portal berjaya disalin!');
+            } catch (e) {
+                showToast('Sila salin pautan secara manual.');
+            }
+        }
+
+        /* Fungsi Utiliti */
+        function getTarikhHariIni() {
+            const bulan = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+            const now = new Date();
+            return `${now.getDate()} ${bulan[now.getMonth()]} ${now.getFullYear()}`;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        /* Tutup modal apabila pengguna ketik di luar kotak dialog */
+        document.querySelectorAll('[id^="modal-"]').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal(modal.id);
+                }
+            });
+        });
+
+        /* Mulakan aplikasi */
+        window.onload = function() {
+            loadState();
+            renderAktiviti();
+            renderOprList();
+            renderKertasKerja();
+            updateStats();
+        };
+    </script>
+</body>
+</html>
